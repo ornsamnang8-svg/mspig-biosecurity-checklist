@@ -1105,6 +1105,110 @@ body.in-sec #sc-farm .navrow .btn{min-height:52px;padding:0 10px;font-size:14.5p
 .secrow .sname small{font-family:var(--font);font-weight:400}
 @media (max-width:479px){ #secSteps .stp.farm b{font-size:10px} #secSteps .ln{min-width:2px} }
 
+/* ================= 2026-11-30: ភាពរលូន (Performance) ================= */
+/* កាតក្នុងអេក្រង់មានផ្ទៃពណ៌សស្ទើរស្រអាប់ → blur មិនឃើញខុសគ្នា តែធ្វើឱ្យទូរស័ព្ទយឺត → បិទ */
+.screen .glass,.screen .card,.screen .hero,.screen .slist,.screen .qhead,.btn,.sv,.xt,
+#sheet,#clearSheet,#fileSheet,#sigSheet,#noSheet,#startSheet{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+#sheet,#clearSheet,#fileSheet,#sigSheet{background:linear-gradient(170deg,#fff,#f6faf7)!important}
+#sheetBg{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:rgba(6,40,24,.36)}
+/* ផ្ទាំងបិទ = លាក់ពិតប្រាកដ (មិនគូរ GPU) */
+#sheet:not(.on),#clearSheet:not(.on),#fileSheet:not(.on),#sigSheet:not(.on),#noSheet:not(.on),#startSheet:not(.on){visibility:hidden;transition:transform .52s var(--spring),opacity .22s var(--out),visibility 0s linear .52s}
+#sheet.on,#clearSheet.on,#fileSheet.on,#sigSheet.on,#noSheet.on,#startSheet.on{visibility:visible}
+
+/* ចលនាស្លាយអេក្រង់លែងធ្វើឱ្យទំព័រពង្រីក/បង្រួម (zoom) លើទូរស័ព្ទ */
+.wrap{overflow-x:clip}
+@supports not (overflow:clip){ .screen.in-fwd,.screen.in-back{animation-name:scrFade} }
+@keyframes scrFade{from{opacity:0;transform:translate3d(0,10px,0)}to{opacity:1;transform:none}}
+@media (hover:none){ .sv:hover,.sitem:hover,.xt:hover{transform:none} .dlbtn:hover .dl-arrow{animation:none} }
+/* Bottom nav: គ្រាប់បៃតងរអិលរវាងផ្ទាំង */
+.bot-inner{position:relative}
+.bot-inner .nbpill{position:absolute;top:4px;bottom:4px;left:0;width:var(--w,0);border-radius:18px;z-index:0;pointer-events:none;
+  background:linear-gradient(135deg,var(--g-bright),var(--g-mid));box-shadow:0 8px 18px -8px var(--g-glow), inset 0 1px 0 rgba(255,255,255,.3);
+  transform:translate3d(var(--x,4px),0,0)}
+.bot-inner.pill-anim .nbpill{transition:transform .5s var(--spring),width .5s var(--spring)}
+body.navpill .nb{position:relative;z-index:1;transition:color .3s var(--out),transform .42s var(--bounce)}
+body.navpill .nb.on{background:transparent;box-shadow:none}
+
+/* ================= ផ្ទាំងទាញយកថ្មី (Download sheet) ================= */
+svg.ico{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+#sheet .grab{margin-bottom:10px}
+#sheet .xs-head{display:flex;align-items:center;gap:12px;margin:0 0 12px}
+#sheet .xs-ic{width:46px;height:46px;flex:0 0 46px;border-radius:15px;display:grid;place-items:center;color:#fff;
+  background:linear-gradient(135deg,#22b56c,var(--g-mid) 60%,var(--g-deep));box-shadow:0 10px 22px -10px var(--g-glow), inset 0 1px 0 rgba(255,255,255,.35)}
+#sheet.on .xs-ic .ia{animation:dlDrop .7s .25s var(--spring) 2}
+#sheet .xs-ht{flex:1;min-width:0}
+#sheet .xs-head h3{text-align:left;margin:0;font-size:16.5px;line-height:1.7}
+#sheet .xs-head .sub{text-align:left;margin:0;font-size:11.5px;line-height:1.55}
+#sheet .xs-x{width:38px;height:38px;flex:0 0 38px;border-radius:13px;border:1px solid var(--rim);background:#fff;color:var(--ink-dim);
+  display:grid;place-items:center;cursor:pointer;transition:transform .42s var(--bounce),background .2s}
+#sheet .xs-x svg{width:18px;height:18px}
+#sheet .xs-x:active{transform:scale(.88);transition-duration:.1s}
+.xs-lbl{font-size:11.5px;font-weight:700;color:var(--ink-dim);margin:14px 4px 7px;line-height:1.5}
+#sheet .svsum{margin-bottom:2px}
+/* ជួរ និងប្រអប់ */
+.xo,.xt{position:relative;overflow:hidden;-webkit-user-select:none;user-select:none}
+.xo .xtx,.xt .xtx{flex:1;min-width:0;display:flex;flex-direction:column}
+.xo .xend{font-size:22px;line-height:1;opacity:.55;transition:transform .42s var(--bounce),opacity .2s;margin-left:2px}
+.xo:active .xend{transform:translateX(3px)}
+.xbadge{font-style:normal;padding:3px 9px;border-radius:99px;background:#FCC10F;color:#3d2b00;font:800 11px/1.3 'Times New Roman',serif;box-shadow:0 4px 10px -6px rgba(160,110,0,.8)}
+.sv.yel .xi{background:linear-gradient(150deg,#fff8e0,#ffe9a6);border-color:#fff3c9;color:#8a6200}
+.xgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.xt{display:flex;flex-direction:column;align-items:flex-start;gap:9px;padding:12px 12px 11px;border-radius:18px;min-height:98px;
+  border:1px solid var(--rim);background:linear-gradient(150deg,#fff,rgba(234,244,238,.75));color:var(--ink);text-align:left;font-family:inherit;cursor:pointer;
+  box-shadow:0 8px 18px -14px rgba(8,74,46,.45);transition:transform .42s var(--bounce),box-shadow .3s var(--out),border-color .25s,background-color .25s}
+.xt:active{transform:scale(.955);transition-duration:.1s}
+@media (hover:hover){ .xt:hover{transform:translateY(-2px);box-shadow:0 14px 24px -16px rgba(8,74,46,.55)} .xo:hover .xend{opacity:.9;transform:translateX(3px)} }
+.xt b{font-size:14px;font-weight:700;line-height:1.4}
+.xt small{font-size:10.5px;color:var(--ink-dim);line-height:1.5}
+/* រូបតំណាង + រង្វង់ដំណើរការ + សញ្ញា ✓ */
+.xi{position:relative;font-style:normal;width:42px;height:42px;flex:0 0 42px;border-radius:14px;display:grid;place-items:center;color:var(--g-deep);
+  background:linear-gradient(150deg,#fff,var(--g-pale));border:1px solid rgba(255,255,255,.95);box-shadow:0 4px 10px -6px rgba(8,74,46,.35)}
+.sv .xi{margin:0}
+.sv.pri .xi{background:rgba(255,255,255,.2);border-color:rgba(255,255,255,.3);color:#fff;box-shadow:none}
+.xi>svg{grid-area:1/1}
+.xi .ico{transition:opacity .2s var(--out),transform .45s var(--spring)}
+.xi .xr,.xi .xspin,.xi .xck{width:32px;height:32px;opacity:0;transform:scale(.55);transition:opacity .25s var(--out),transform .45s var(--spring)}
+.xr,.xspin{fill:none;stroke-width:3.4}
+.xr .bg{stroke:currentColor;opacity:.16}
+.xr .fg{stroke:currentColor;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:100;transform:rotate(-90deg);transform-origin:50% 50%;transition:stroke-dashoffset .4s var(--out)}
+.xspin circle{stroke:#FCC10F;stroke-linecap:round;stroke-dasharray:14 86}
+.xck{fill:none;stroke:currentColor;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}
+.xck path{stroke-dasharray:1;stroke-dashoffset:1}
+[data-st] .xi .ico{opacity:0;transform:scale(.4) rotate(-20deg)}
+[data-st=work] .xi .xr{opacity:1;transform:none}
+[data-st=work] .xi .xspin{opacity:1;transform:none;animation:spin .9s linear infinite}
+[data-st=ready] .xi .xck,[data-st=done] .xi .xck{opacity:1;transform:none}
+[data-st=ready] .xck path,[data-st=done] .xck path{animation:drawCk .55s .08s var(--out) forwards}
+[data-st=err] .xi .ico{opacity:1;transform:none}
+@keyframes drawCk{to{stroke-dashoffset:0}}
+/* របារដំណើរការខាងក្រោមជួរ */
+.xo::after,.xt::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;transform-origin:0 50%;transform:scaleX(var(--pf,0));
+  background:linear-gradient(90deg,var(--g-bright),#FCC10F);opacity:0;transition:transform .4s var(--out),opacity .3s var(--out)}
+[data-st=work]::after{opacity:1}
+/* ស្ថានភាព */
+#sheet.xbusy .sv.xo:not([data-st]),#sheet.xbusy .xt:not([data-st]){opacity:.42;pointer-events:none;filter:saturate(.4)}
+#sheet .sv.xo,#sheet .xt{transition:transform .42s var(--bounce),opacity .3s var(--out),filter .3s var(--out),box-shadow .3s var(--out),border-color .25s,background-color .25s}
+[data-st=work]{pointer-events:none}
+.xt[data-st=work],.xo[data-st=work]:not(.pri){border-color:rgba(25,166,97,.45)}
+.xt[data-st=ready],.xo[data-st=ready]:not(.pri){border-color:var(--g-bright);background:linear-gradient(150deg,#f3fbf6,#ddf3e6);box-shadow:0 0 0 3px rgba(25,166,97,.16),0 12px 24px -16px var(--g-glow)}
+[data-st=ready] .xi,[data-st=done] .xi{background:linear-gradient(135deg,#22b56c,var(--g-deep));color:#fff;border-color:transparent}
+.sv.pri[data-st=ready] .xi,.sv.pri[data-st=done] .xi{background:#fff;color:var(--g-deep)}
+[data-st=ready]{animation:xReady 1.6s var(--out) .4s infinite}
+@keyframes xReady{0%,100%{box-shadow:0 0 0 3px rgba(25,166,97,.16),0 12px 24px -16px var(--g-glow)}50%{box-shadow:0 0 0 7px rgba(25,166,97,.06),0 12px 24px -16px var(--g-glow)}}
+.xt[data-st=err],.xo[data-st=err]{border-color:#E0A800;background:linear-gradient(150deg,#fffaf0,#fff0c2)}
+.xo[data-st=err].pri{background:linear-gradient(135deg,#d9a400,#a87700)}
+/* ចលនារូបតំណាង: ចុច/ដាក់ម៉ៅ → ព្រួញធ្លាក់/ឡើង */
+.xo:active .ia,.xt:active .ia{animation:dlDrop .55s var(--spring)}
+.xo:active .ia.up{animation:xUp .55s var(--spring)}
+@media (hover:hover){ .xo:hover .ia,.xt:hover .ia{animation:dlDrop .7s var(--spring)} .xo:hover .ia.up{animation:xUp .7s var(--spring)} }
+@keyframes xUp{0%{transform:translateY(0)}45%{transform:translateY(-3px)}100%{transform:translateY(0)}}
+/* ចូលជាជួរៗ */
+#sheet.on .xin{animation:riseIn .5s var(--spring) both;animation-delay:calc(var(--i,0)*35ms + 70ms)}
+/* ប៊ូតុង ទាញយក (header): ចុច = ព្រួញធ្លាក់ */
+.dlbtn.tap .dl-arrow{animation:dlDrop .6s var(--spring)}
+#svClose.cx{color:#8a6200;border-color:#f0d27a;background:linear-gradient(150deg,#fffaf0,#fff1c9)}
+@media (prefers-reduced-motion:reduce){ #sheet.on .xin,[data-st=ready],[data-st=work] .xi .xspin{animation:none} }
+
 /* ប៊ូតុងទាញយក (header) */
 .dlbtn{flex:0 0 auto;display:inline-flex;align-items:center;gap:5px;height:36px;padding:0 12px 0 9px;border-radius:12px;cursor:pointer;
   border:1px solid rgba(255,255,255,.35);color:#fff;font:700 12px/1 inherit;font-family:inherit;white-space:nowrap;
@@ -1264,6 +1368,7 @@ nav.bot{padding-bottom:calc(8px + var(--safe-b))}
 @media (min-width:600px){ body{font-size:15.5px} }
 
 /* ---------- PDF file (raster) + in-app browser helpers ---------- */
+#pdfWrap{position:fixed;inset:0;overflow:hidden;z-index:-5;pointer-events:none;opacity:0}
 #pdfHost{position:absolute;left:0;top:0;width:210mm;background:#fff;color:#000;z-index:-5;pointer-events:none}
 #pdfHost #report{display:block}
 #pdfBusy{display:none;position:fixed;inset:0;z-index:9000;background:rgba(255,255,255,.92);
@@ -1569,17 +1674,20 @@ nav.bot{padding-bottom:calc(8px + var(--safe-b))}
 
 <div id="sheet">
   <div class="grab"></div>
-  <h3 data-i18n="saveSheet">⬇️ Save / នាំចេញ</h3>
-  <p class="sub" id="sheetSub"></p>
-  <div class="svsum" id="svSum"></div>
+  <div class="xs-head"><span class="xs-ic"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path class="ia" d="M12 3.5v10.2M7.6 9.6 12 14l4.4-4.4"/><path d="M4.5 14.5v3.2a2.3 2.3 0 0 0 2.3 2.3h10.4a2.3 2.3 0 0 0 2.3-2.3v-3.2"/></svg></span><div class="xs-ht"><h3 id="xsTitle">ទាញយក · ចែករំលែក</h3><p class="sub" id="sheetSub"></p></div><button type="button" class="xs-x" id="svX" aria-label="close"><svg class="ico" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div class="svsum xin" style="--i:0" id="svSum"></div>
   <div class="sv-hint" id="svHint" style="display:none"></div>
-  <button class="sv pri" id="svPdf"><i>📕</i><span><b data-i18n="savePdf">Save PDF</b><small data-i18n="svPdfSub">ឯកសារ PDF ពិតប្រាកដ ដូច Form ដើម · រក្សាទុក ឬ ផ្ញើតាម Telegram បាន</small></span></button>
-  <button class="sv" id="svSharePdf"><i>📤</i><span><b data-i18n="sharePdf">ចែករំលែក PDF</b><small data-i18n="svSharePdfSub">ផ្ញើឯកសារ PDF ទៅ Telegram · Messenger · Gmail · Drive …</small></span></button>
-  <button class="sv" id="svShareImg"><i>🖼️</i><span><b data-i18n="shareImg">ចែករំលែកជារូបភាព ៤ សន្លឹក</b><small data-i18n="svShareImgSub">មួយទំព័រ = មួយរូប · គុណភាព 8K ច្បាស់ពេញភ្នែក · ផ្ញើ Telegram បានភ្លាម</small></span></button>
-  <button class="sv" id="svXls"><i>📊</i><span><b data-i18n="saveXls">Save Excel (.xlsx)</b><small data-i18n="svXlsSub">ឯកសារ Excel ពិតប្រាកដ ដូច Form ដើម (មាន Logo) · បើកបានគ្រប់ Excel / Google Sheets</small></span></button>
-  <button class="sv" id="svRec"><i>📚</i><span><b data-i18n="saveRecOpt">រក្សាទុកជាកំណត់ត្រា</b><small data-i18n="svRecSub">ទុកលើពពក ដើម្បីបើកមើលវិញ (អតិបរមា ៨ ចុងក្រោយ)</small></span></button>
-  <button class="sv" id="svJson"><i>💾</i><span><b data-i18n="saveJson">Backup (.json)</b><small data-i18n="svJsonSub">ថតចម្លងទិន្នន័យ សម្រាប់ស្តារឡើងវិញ</small></span></button>
-  <button class="sv" id="svClose" style="justify-content:center;margin-bottom:0"><span><b data-i18n="close">បិទ</b></span></button>
+  <div class="xs-lbl xin" style="--i:1" id="xsL1">ផ្ញើ</div>
+  <button type="button" class="sv xo pri xin" style="--i:2" id="svSharePdf"><i class="xi"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path class="ia up" d="M12 3v11.5M8 7l4-4 4 4"/><path d="M5.5 11.5v7A2.5 2.5 0 0 0 8 21h8a2.5 2.5 0 0 0 2.5-2.5v-7"/></svg><svg class="xr" viewBox="0 0 36 36" aria-hidden="true"><circle class="bg" cx="18" cy="18" r="15"/><circle class="fg" cx="18" cy="18" r="15" pathLength="100"/></svg><svg class="xspin" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15" pathLength="100"/></svg><svg class="xck" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7.2" pathLength="1"/></svg></i><span class="xtx"><b>ចែករំលែក PDF</b><small></small></span><span class="xend">›</span></button>
+  <button type="button" class="sv xo xin yel" style="--i:3" id="svShareImg"><i class="xi"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15" rx="3"/><circle class="ia sun" cx="9" cy="10" r="1.8"/><path d="M21 15.5l-5-5-9.5 9"/></svg><svg class="xr" viewBox="0 0 36 36" aria-hidden="true"><circle class="bg" cx="18" cy="18" r="15"/><circle class="fg" cx="18" cy="18" r="15" pathLength="100"/></svg><svg class="xspin" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15" pathLength="100"/></svg><svg class="xck" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7.2" pathLength="1"/></svg></i><span class="xtx"><b>ចែករំលែកជារូបភាព</b><small></small></span><em class="xbadge">8K</em><span class="xend">›</span></button>
+  <div class="xs-lbl xin" style="--i:4" id="xsL2">រក្សាទុក</div>
+  <div class="xgrid">
+    <button type="button" class="xt xin" style="--i:5" id="svPdf"><i class="xi"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M14 3v5h5"/><path class="ia" d="M12 11v6M9.5 14.5 12 17l2.5-2.5"/></svg><svg class="xr" viewBox="0 0 36 36" aria-hidden="true"><circle class="bg" cx="18" cy="18" r="15"/><circle class="fg" cx="18" cy="18" r="15" pathLength="100"/></svg><svg class="xspin" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15" pathLength="100"/></svg><svg class="xck" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7.2" pathLength="1"/></svg></i><span class="xtx"><b>PDF</b><small></small></span></button>
+    <button type="button" class="xt xin" style="--i:6" id="svXls"><i class="xi"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4" width="17" height="16" rx="2.5"/><path d="M3.5 9.5h17M3.5 14.5h17M9.5 4v16"/><path class="ia" d="M13 12l3 0"/></svg><svg class="xr" viewBox="0 0 36 36" aria-hidden="true"><circle class="bg" cx="18" cy="18" r="15"/><circle class="fg" cx="18" cy="18" r="15" pathLength="100"/></svg><svg class="xspin" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15" pathLength="100"/></svg><svg class="xck" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7.2" pathLength="1"/></svg></i><span class="xtx"><b>Excel</b><small></small></span></button>
+    <button type="button" class="xt xin" style="--i:7" id="svRec"><i class="xi"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18.5a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 10a4 4 0 0 1-.5 8.5H7z"/><path class="ia" d="M9.5 14l2 2 3.5-3.5"/></svg><svg class="xr" viewBox="0 0 36 36" aria-hidden="true"><circle class="bg" cx="18" cy="18" r="15"/><circle class="fg" cx="18" cy="18" r="15" pathLength="100"/></svg><svg class="xspin" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15" pathLength="100"/></svg><svg class="xck" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7.2" pathLength="1"/></svg></i><span class="xtx"><b>កំណត់ត្រា</b><small></small></span></button>
+    <button type="button" class="xt xin" style="--i:8" id="svJson"><i class="xi"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="6" rx="7" ry="2.8"/><path d="M5 6v6c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8V6M5 12v6c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8v-6"/></svg><svg class="xr" viewBox="0 0 36 36" aria-hidden="true"><circle class="bg" cx="18" cy="18" r="15"/><circle class="fg" cx="18" cy="18" r="15" pathLength="100"/></svg><svg class="xspin" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15" pathLength="100"/></svg><svg class="xck" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7.2" pathLength="1"/></svg></i><span class="xtx"><b>Backup</b><small></small></span></button>
+  </div>
+  <button type="button" class="sv xin" style="--i:9;justify-content:center;margin:12px 0 0" id="svClose"><span><b id="svCloseT">បិទ</b></span></button>
 </div>
 
 <!-- ឯកសាររួចរាល់ / ជំនួយពេល browser ក្នុង App មិនអាចទាញយក -->
@@ -1692,7 +1800,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
 </script>
 <script>
 /* ============ ចាប់កំហុស និងបង្ហាញឱ្យឃើញ (ជំនួសការស្ងាត់ស្ងៀម) ============ */
-var APP_VER='2026-11-28e', ERRS=[];
+var APP_VER='2026-11-30', ERRS=[];
 function showErr(msg){
   ERRS.push(msg);
   var el=document.getElementById('errBar'); if(!el) return;
@@ -2539,7 +2647,7 @@ function go(name){
   if(name==='sign'){ renderSigs(); renderSignHead(); $('#topTitle').textContent=(S.lang==='en'?'Signatures':'ហត្ថលេខា'); }
   if(name==='sum'){ renderSum(); $('#topTitle').textContent=T().topSum; }
   if(name==='info'){ fillInfo(); renderRecs(); runDiag(); renderAcc(); renderInfoSum(); var am=$('#admMore'); if(am && viewMode()==='pc') am.open=true; $('#topTitle').textContent=T().topInfo; }
-  renderTop(); window.scrollTo({top:0,behavior:'smooth'});
+  renderTop(); if(same) window.scrollTo({top:0,behavior:'smooth'}); else window.scrollTo({top:0,left:0,behavior:'instant'}); movePill();
 }
 function openSec(i){ _doneSeen={}; S.cur=i; S.filter='all'; $$('.fchip').forEach(c=>c.classList.toggle('on',c.dataset.f==='all')); go('sec'); }
 
@@ -2632,6 +2740,7 @@ function isTgt(){ return S.lang==='en'; }
    3) browser ក្នុង App ដែលគ្មាន Share → ផ្ទាំងជំនួយ (ទាញយកម្តងទៀត · បើកក្នុង Chrome/Safari · ចម្លង link)          */
 var LASTFILE=null;
 function deliver(blob,name,okMsg){
+  if(XP.capture){ var lb=XP.capture; XP.capture=false; XP.ready({blobs:[blob],names:[String(name)],msg:okMsg,kind:'save',label:lb}); return; }
   name=String(name).replace(/[\\/:*?"<>|]/g,'-');
   var file=null; try{ file=new File([blob],name,{type:(blob.type||'application/octet-stream').split(';')[0]}); }catch(e){}
   LASTFILE={blob:blob,name:name,file:file,msg:okMsg};
@@ -3284,13 +3393,15 @@ function openSave(){
       ? '📱 In-app browser (<b>'+ENV.app+'</b>): files are handed to the <b>Share</b> sheet → choose <b>Save to Files</b> or send by Telegram. If nothing happens, open in <b>'+(ENV.ios?'Safari':'Chrome')+'</b> (⋯ → Open in browser).'
       : '📱 Browser ក្នុង <b>'+ENV.app+'</b>៖ ឯកសារនឹងបើកផ្ទាំង <b>Share</b> → ជ្រើស <b>Save to Files</b> ឬ ផ្ញើតាម Telegram។ បើគ្មានអ្វីកើតឡើង សូមបើកក្នុង <b>'+(ENV.ios?'Safari':'Chrome')+'</b> (⋯ → Open in browser)។';
   } else hint.style.display='none';
-  setShareImgLabel();
+  if(!XP.busy) XP.resetAll(); xsTexts();
+  setTimeout(function(){ var f=function(){ try{ if($('#sheet').classList.contains('on')){ window.__imgN=reportPageCount(); xsTexts(); } }catch(e){} }; if(window.requestIdleCallback) requestIdleCallback(f,{timeout:800}); else f(); }, 950);
   var g=gradeOf(o.score,o.complete), ss=$('#svSum');
   if(ss) ss.innerHTML='<div class="svs-l"><small>'+(o.complete?(en?'Official score':'ពិន្ទុផ្លូវការ'):(en?'Score now':'ពិន្ទុពេលនេះ'))+'</small><b>'+(o.score===null?'–':fx(o.score))+'</b></div>'
     +'<div class="svs-r"><span class="svs-g">'+esc(g.t)+'</span><span>'+kh(o.yes)+' '+T().yes+' · '+kh(o.no)+' '+T().no+(o.na?' · N/A '+kh(o.na):'')+'</span><span>'+kh(o.answered)+' / '+kh(o.total)+'</span></div>';
   $('#sheetBg').classList.add('on'); $('#sheet').classList.add('on');
 }
-function closeSave(){ $('#sheetBg').classList.remove('on'); $('#sheet').classList.remove('on'); }
+function closeSave(){ var was=$('#sheet').classList.contains('on'); XP.cancel(); $('#sheetBg').classList.remove('on'); $('#sheet').classList.remove('on');
+  if(was) setTimeout(function(){ if(!$('#sheet').classList.contains('on') && !XP.busy) XP.resetAll(); }, 560); }
 
 /* ================= របាយការណ៍បោះពុម្ព / PDF — ទំព័រ A4 ថេរ ដូច Form Excel ដើម =================
    ទីតាំង/ទំហំទាំងអស់ (pt) វាស់ពី PDF ដែល Excel បោះពុម្ពចេញ៖ ស៊ុម x 15.7pt · ជួរ 16.92pt · ទំព័រ ១ ចាប់ពី 147.3pt · ទំព័របន្ទាប់ពី 58.9pt
@@ -3463,29 +3574,34 @@ function makePdf(mode){
   if(typeof html2canvas!=='function'){ toast(E?'⚠️ PDF engine missing — using Print':'⚠️ គ្មានម៉ាស៊ីន PDF — ប្រើ Print ជំនួស'); printReport(); return; }
   PDF_BUSY=true;
   $('#pdfBusyT').textContent=E?'⏳ Building PDF…':'⏳ កំពុងបង្កើត PDF…';
-  $('#pdfBusy').classList.add('on');
+  if(!XP.busy) $('#pdfBusy').classList.add('on');
+  var UE=(S.lang==='en');
   var rep=$('#report'), host=document.createElement('div'), npages=0;
   var restore=function(){
     try{ document.body.appendChild(rep); }catch(e){}
-    try{ host.remove(); }catch(e){}
+    try{ host.remove(); var pw=document.getElementById('pdfWrap'); if(pw) pw.remove(); }catch(e){}
     $('#pdfBusy').classList.remove('on'); PDF_BUSY=false;
   };
   loadReportFonts().then(function(){
     buildReport();
-    host.id='pdfHost'; host.appendChild(rep); document.body.appendChild(host);
+    host.id='pdfHost'; host.appendChild(rep); var wrap=document.createElement('div'); wrap.id='pdfWrap'; wrap.appendChild(host); document.body.appendChild(wrap);
     return new Promise(function(r){ setTimeout(r,80); });
   }).then(function(){
     var pages=[].slice.call(rep.querySelectorAll('.rpage')), imgs=[], chain=Promise.resolve();
     npages=pages.length;
-    pages.forEach(function(pg){
-      chain=chain.then(function(){
+    XP.p(.08, UE?'Page 1 / '+npages:'ទំព័រ ១ / '+kh(npages));
+    pages.forEach(function(pg,pi){
+      chain=chain.then(function(){ return xwait(40); }).then(function(){
+        XP.check();
         var r=pg.getBoundingClientRect();
         return html2canvas(pg,{scale:PDF_SCALE,backgroundColor:'#ffffff',useCORS:true,logging:false,
           scrollX:-window.scrollX, scrollY:-window.scrollY, windowWidth:Math.max(820,document.documentElement.clientWidth),
           width:Math.round(r.width), height:Math.round(r.height)});
       }).then(function(cv){
+        XP.check();
         var b64=cv.toDataURL('image/jpeg',0.88).split(',')[1];
         imgs.push({jpg:b64ToU8(b64), w:cv.width, h:cv.height, full:true});
+        XP.p(.08+.86*imgs.length/npages, imgs.length<npages ? (UE?'Page '+(imgs.length+1)+' / '+npages:'ទំព័រ '+kh(imgs.length+1)+' / '+kh(npages)) : (UE?'Making PDF':'កំពុងបង្កើត PDF'));
       });
     });
     return chain.then(function(){ return imgs; });
@@ -3494,11 +3610,14 @@ function makePdf(mode){
     restore();
     var blob=new Blob([bytes],{type:'application/pdf'});
     var ok=E?'📕 PDF saved ('+kh(npages)+' pages)':'📕 PDF រួចរាល់ ('+kh(npages)+' ទំព័រ)';
+    if(XP.busy){ XP.ready({blobs:[blob],names:[fname('pdf')],msg:ok,kind:SHARE?'share':'save',label:'PDF · '+(UE?npages+' pages':kh(npages)+' ទំព័រ')}); return; }
     if(SHARE){ shareFiles([blob],[fname('pdf')],ok); return; }
     if(ENV.mobile){ LASTFILE={blob:blob,name:fname('pdf'),file:null,msg:ok}; try{ LASTFILE.file=new File([blob],fname('pdf'),{type:'application/pdf'}); }catch(e){}
       openFileSheet(false); }   /* ត្រូវការចុចម្តងទៀត ដើម្បីបើកផ្ទាំង Share (ច្បាប់ Safari) */
     else deliver(blob,fname('pdf'),ok);
-  }).catch(function(e){ restore(); showErr('PDF: '+(e&&e.message||e)); toast(E?'⚠️ PDF failed — opening Print':'⚠️ បង្កើត PDF មិនបាន — បើក Print ជំនួស'); setTimeout(printReport,300); });
+  }).catch(function(e){ restore(); if(e&&e.xcancel){ toast(UE?'Cancelled':'បានបោះបង់'); return; }
+    if(XP.busy){ showErr('PDF: '+(e&&e.message||e)); XP.fail(); return; }
+    showErr('PDF: '+(e&&e.message||e)); toast(E?'⚠️ PDF failed — opening Print':'⚠️ បង្កើត PDF មិនបាន — បើក Print ជំនួស'); setTimeout(printReport,300); });
 }
 function printReport(){
   loadReportFonts().then(function(){ buildReport(); setTimeout(function(){ window.print(); },260); });
@@ -3897,22 +4016,25 @@ function makeImages(){
   PDF_BUSY=true;
   var busyT=$('#pdfBusyT');
   busyT.textContent=E?'⏳ Preparing 8K images…':'⏳ កំពុងរៀបចំរូបភាព 8K…';
-  $('#pdfBusy').classList.add('on');
+  if(!XP.busy) $('#pdfBusy').classList.add('on');
+  var UE=(S.lang==='en');
   var rep=$('#report'), host=document.createElement('div'), blobs=[], names=[], usedLong=0;
   var restore=function(){
     try{ document.body.appendChild(rep); }catch(e){}
-    try{ host.remove(); }catch(e){}
+    try{ host.remove(); var pw=document.getElementById('pdfWrap'); if(pw) pw.remove(); }catch(e){}
     $('#pdfBusy').classList.remove('on'); PDF_BUSY=false;
   };
   var base=fname('pdf').replace(/\.pdf$/,'');
   loadReportFonts().then(function(){
     buildReport();
-    host.id='pdfHost'; host.appendChild(rep); document.body.appendChild(host);
+    host.id='pdfHost'; host.appendChild(rep); var wrap=document.createElement('div'); wrap.id='pdfWrap'; wrap.appendChild(host); document.body.appendChild(wrap);
     return new Promise(function(r){ setTimeout(r,80); });
   }).then(function(){
     var pages=[].slice.call(rep.querySelectorAll('.rpage')), chain=Promise.resolve(), n=pages.length;
+    XP.p(.06, UE?'Image 1 / '+n:'រូបភាព ១ / '+kh(n));
     pages.forEach(function(pg,pi){
-      chain=chain.then(function(){
+      chain=chain.then(function(){ return xwait(40); }).then(function(){
+        XP.check();
         var r=pg.getBoundingClientRect(), W=Math.round(r.width), H=Math.round(r.height);
         var ladder=[IMG_LONG,5760,4096,3072];
         if(ENV.ios){ var Lmax=Math.floor(Math.sqrt(IOS_MAX_AREA*0.97*H/W));   /* iPhone ≈ 5K */
@@ -3921,6 +4043,7 @@ function makeImages(){
         var tryAt=function(k){
           var L=ladder[k], sc=L/Math.max(W,H);
           busyT.textContent=(E?'⏳ Image ':'⏳ រូបភាព ')+kh(pi+1)+' / '+kh(n)+' · '+imgQ(L)+'…';
+          XP.p(.06+.9*pi/n, (UE?'Image '+(pi+1)+' / '+n:'រូបភាព '+kh(pi+1)+' / '+kh(n))+' · '+imgQ(L));
           return html2canvas(pg,{scale:sc,backgroundColor:'#ffffff',useCORS:true,logging:false,
               scrollX:-window.scrollX, scrollY:-window.scrollY, windowWidth:Math.max(820,document.documentElement.clientWidth),
               width:W, height:H})
@@ -3932,7 +4055,7 @@ function makeImages(){
             .catch(function(e){ if(k+1<ladder.length) return tryAt(k+1); throw e; });
         };
         return tryAt(0);
-      }).then(function(b){ blobs.push(b); names.push(base+'_p'+(pi+1)+'.jpg'); });
+      }).then(function(b){ XP.check(); blobs.push(b); names.push(base+'_p'+(pi+1)+'.jpg'); XP.p(.06+.9*blobs.length/n); });
     });
     return chain;
   }).then(function(){
@@ -3941,8 +4064,10 @@ function makeImages(){
     var ok=E ? '🖼️ '+blobs.length+' images ready ('+q+')' : '🖼️ រូបភាព '+kh(blobs.length)+' សន្លឹករួចរាល់ ('+q+')';
     if(usedLong && usedLong<7680) toast(E?'ℹ️ This device allows up to '+q+' — images made at the highest possible quality'
                                           :'ℹ️ ឧបករណ៍នេះអនុញ្ញាតត្រឹម '+q+' — បានបង្កើតរូបភាពគុណភាពខ្ពស់បំផុតដែលអាចធ្វើបាន');
+    if(XP.busy){ XP.ready({blobs:blobs,names:names,msg:ok,kind:'share',label:(UE?blobs.length+' images · ':'រូបភាព '+kh(blobs.length)+' សន្លឹក · ')+q}); return; }
     setTimeout(function(){ shareFiles(blobs,names,ok); }, usedLong<7680?1200:0);
-  }).catch(function(e){ restore(); showErr('Images: '+(e&&e.message||e)); toast(E?'⚠️ Could not create images':'⚠️ បង្កើតរូបភាពមិនបាន'); });
+  }).catch(function(e){ restore(); if(e&&e.xcancel){ toast(UE?'Cancelled':'បានបោះបង់'); return; }
+    if(XP.busy){ showErr('Images: '+(e&&e.message||e)); XP.fail(); return; } showErr('Images: '+(e&&e.message||e)); toast(E?'⚠️ Could not create images':'⚠️ បង្កើតរូបភាពមិនបាន'); });
 }
 
 /* ================= ពិនិត្យចំណុច «មិនមាន» ================= */
@@ -4027,7 +4152,7 @@ function countTo(el, val){
 }
 function staggerIn(sel){
   if(REDUCED) return;
-  $$(sel).forEach(function(e,i){ e.style.animationDelay=(i*32)+'ms'; e.classList.remove('rise'); void e.offsetWidth; e.classList.add('rise'); });
+  var L=$$(sel); L.forEach(function(e,i){ e.style.animationDelay=(i*32)+'ms'; e.classList.remove('rise'); }); if(L.length) void L[0].offsetWidth; L.forEach(function(e){ e.classList.add('rise'); });
 }
 /* អូសផ្ទាំងចុះក្រោម ដើម្បីបិទ (ដូច iOS) */
 function bindSheetDrag(){
@@ -4166,13 +4291,92 @@ function renderFarmHead(){
   var hf=$('#h_farm'); if(hf) hf.closest('.hf').classList.remove('need');
 }
 
+/* ================= ភាពរលូន: :active លើ iPhone + គ្រាប់ nav រអិល ================= */
+document.addEventListener('touchstart',function(){},{passive:true});   /* iOS Safari ត្រូវការ ដើម្បីឱ្យប៊ូតុងរួញពេលចុច */
+function movePill(){
+  var bi=document.querySelector('.bot-inner'); if(!bi) return;
+  var pill=bi.querySelector('.nbpill'); if(!pill){ pill=document.createElement('span'); pill.className='nbpill'; bi.insertBefore(pill,bi.firstChild); document.body.classList.add('navpill'); }
+  var put=function(){ var on=bi.querySelector('.nb.on'); if(!on || !on.offsetWidth) return;
+    bi.style.setProperty('--x',on.offsetLeft+'px'); bi.style.setProperty('--w',on.offsetWidth+'px'); };
+  put(); requestAnimationFrame(put); clearTimeout(window.__pill2); window.__pill2=setTimeout(put,420);
+  if(!bi.classList.contains('pill-anim')) requestAnimationFrame(function(){ requestAnimationFrame(function(){ bi.classList.add('pill-anim'); }); });
+}
+window.addEventListener('resize',function(){ clearTimeout(window.__pillT); window.__pillT=setTimeout(movePill,120); });
+setTimeout(movePill,300);
+
+/* ================= ផ្ទាំងទាញយក: ដំណើរការរលូន (រង្វង់ % → ✓ → ចុចផ្ញើ) ================= */
+var XP={el:null,busy:false,cx:false,res:null,capture:false,
+  T:function(){ return S.lang==='en'; },
+  set:function(el,b,sm){ if(!el) return; var tb=el.querySelector('.xtx b'), ts=el.querySelector('.xtx small'); if(tb&&b!=null) tb.textContent=b; if(ts&&sm!=null) ts.textContent=sm; },
+  start:function(el,txt){
+    this.resetAll(); this.el=el; this.busy=true; this.cx=false; this.res=null;
+    el.setAttribute('data-st','work'); this.p(0,txt);
+    $('#sheet').classList.add('xbusy'); var c=$('#svClose'); c.classList.add('cx'); $('#svCloseT').textContent=this.T()?'Cancel':'បោះបង់';
+  },
+  p:function(f,txt){ var el=this.el; if(!el) return; f=Math.max(0,Math.min(1,f));
+    var fg=el.querySelector('.xr .fg'); if(fg) fg.style.strokeDashoffset=String(100-f*100);
+    el.style.setProperty('--pf',f.toFixed(3));
+    if(txt!=null) this.set(el,null,txt+' · '+kh(Math.round(f*100))+'%'); },
+  check:function(){ if(this.cx) throw {xcancel:1}; },
+  idle:function(){ this.busy=false; $('#sheet').classList.remove('xbusy'); var c=$('#svClose'); c.classList.remove('cx'); $('#svCloseT').textContent=this.T()?'Close':'បិទ'; },
+  needTap:function(){ return !!(ENV.mobile && navigator.share); },
+  size:function(res){ var t=0; res.blobs.forEach(function(b){ t+=b.size; }); var kb=Math.max(1,Math.round(t/1024)); return kb>1024?(Math.round(kb/102.4)/10)+' MB':kb+' KB'; },
+  ready:function(res){
+    var el=this.el, E=this.T(); this.res=res; this.idle(); if(!el){ XP.deliver(res); return; }
+    this.p(1); el.style.setProperty('--pf','0');
+    var what=res.label+' · '+this.size(res);
+    if(this.needTap()){
+      el.setAttribute('data-st','ready');
+      this.set(el, res.kind==='share' ? (E?'Ready — tap to send':'រួចរាល់ — ចុចដើម្បីផ្ញើ') : (E?'Ready — tap to save':'រួចរាល់ — ចុចដើម្បីរក្សាទុក'), what);
+      try{ navigator.vibrate && navigator.vibrate(18); }catch(e){}
+    } else {
+      el.setAttribute('data-st','done');
+      this.set(el, E?'Downloaded ✓':'បានទាញយក ✓', what);
+      XP.deliver(res);
+      setTimeout(function(){ if(!XP.busy && XP.el===el) closeSave(); }, 1300);
+    }
+  },
+  deliver:function(res){ if(res.kind==='share' || res.blobs.length>1) shareFiles(res.blobs,res.names,res.msg); else deliver(res.blobs[0],res.names[0],res.msg); },
+  fire:function(){ var r=this.res; if(!r) return; this.res=null; closeSave(); XP.deliver(r); },
+  done:function(b,sm){ var el=this.el; this.idle(); if(!el) return; el.setAttribute('data-st','done'); this.p(1); el.style.setProperty('--pf','0'); this.set(el,b,sm);
+    setTimeout(function(){ if(!XP.busy && XP.el===el) closeSave(); }, 1000); },
+  fail:function(msg){ var el=this.el, E=this.T(); this.idle(); if(!el) return; el.setAttribute('data-st','err');
+    this.set(el, E?'Could not make the file':'បង្កើតមិនបាន', msg||(E?'Tap to try again':'ចុចដើម្បីសាកម្តងទៀត'));
+    setTimeout(function(){ if(el.getAttribute('data-st')==='err'){ el.removeAttribute('data-st'); xsTexts(); } }, 3200); },
+  cancel:function(){ if(this.busy){ this.cx=true; this.idle(); } },
+  resetAll:function(){ $$('#sheet [data-st]').forEach(function(e){ e.removeAttribute('data-st'); e.style.removeProperty('--pf'); var fg=e.querySelector('.xr .fg'); if(fg) fg.style.strokeDashoffset='100'; });
+    this.res=null; this.el=null; xsTexts(); }
+};
+function xwait(ms){ return new Promise(function(r){ setTimeout(r,ms||0); }); }
+function xsTexts(){
+  var E=(S.lang==='en'), set=XP.set;
+  $('#xsTitle').textContent=E?'Download · Share':'ទាញយក · ចែករំលែក';
+  $('#xsL1').textContent=E?'Send to Telegram · Messenger · Gmail':'ផ្ញើទៅ Telegram · Messenger · Gmail';
+  $('#xsL2').textContent=E?'Save':'រក្សាទុក';
+  set($('#svSharePdf'), E?'Share PDF':'ចែករំលែក PDF', E?'Same as the paper form · send in one tap':'ដូច Form ដើម · ផ្ញើបានភ្លាម');
+  set($('#svShareImg'), null, E?'One page = one picture · opens right in Telegram':'មួយទំព័រ = មួយរូប · មើលភ្លាមក្នុង Telegram');
+  set($('#svPdf'), 'PDF', E?'Save to this device':'រក្សាទុកក្នុងឧបករណ៍');
+  set($('#svXls'), 'Excel', E?'.xlsx like the form':'.xlsx ដូច Form ដើម');
+  set($('#svRec'), E?'Record':'កំណត់ត្រា', (E?'Cloud · ':'ទុកលើពពក · ')+kh(S.recs.length)+'/'+kh(MAXREC));
+  set($('#svJson'), 'Backup', E?'.json to restore':'.json ស្តារវិញបាន');
+  if(!XP.busy){ $('#svCloseT').textContent=E?'Close':'បិទ'; }
+  var n=window.__imgN||4; var bi=$('#svShareImg .xtx b'); if(bi && !$('#svShareImg').hasAttribute('data-st')) bi.textContent=E?'Share as '+n+' images':'ចែករំលែកជារូបភាព '+kh(n)+' សន្លឹក';
+}
+/* ចុចលើជម្រើស */
+function xRun(el, job){
+  if(XP.busy) return;
+  if(el.getAttribute('data-st')==='ready'){ XP.fire(); return; }
+  if(el.getAttribute('data-st')==='done') return;
+  job(el);
+}
+
 /* ================= ភ្ជាប់ព្រឹត្តិការណ៍ ================= */
 $$('#segView button').forEach(b=>b.onclick=()=>{ S.view=(b.dataset.v==='auto'?null:b.dataset.v); S.style=null; save(true); applyView(); renderSec&&renderSec(); renderHome();
   toast(b.dataset.v==='auto'?'✨ '+(S.lang==='en'?'Auto layout':'រូបរាងស្វ័យប្រវត្តិ'):(b.dataset.v==='pc'?'💻 រូបរាងកុំព្យូទ័រ':'📱 រូបរាងទូរស័ព្ទ')); });
 var _rzT; window.addEventListener('resize',()=>{ clearTimeout(_rzT); _rzT=setTimeout(()=>{ applyView(); if(typeof setHdrH==='function') setHdrH(); },120); });
 $$('.nb').forEach(b=>b.onclick=()=>go(b.dataset.go));
 $('#btnBack').onclick=()=>go('home');
-$('#btnSave').onclick=()=>{ save(true); openSave(); };
+$('#btnSave').onclick=function(){ var b=this; b.classList.remove('tap'); void b.offsetWidth; b.classList.add('tap'); setTimeout(function(){ b.classList.remove('tap'); },650); save(true); openSave(); };
 $$('.sv-open').forEach(b=>b.onclick=()=>{ save(true); openSave(); });
 $('#sheetBg').onclick=()=>{ closeSave(); closeClear(); closeFileSheet(); closeSigPad(); closeNoReview(); closeStart(); };
 $('#btnClear').onclick=()=>{ save(true); openClear(); };
@@ -4180,11 +4384,12 @@ $('#clClose').onclick=closeClear;
 $('#clForm').onclick =()=>{ closeClear(); setTimeout(clearForm,180); };
 $('#clRecs').onclick =()=>{ closeClear(); setTimeout(clearRecs,180); };
 $('#clAll').onclick  =()=>{ closeClear(); setTimeout(clearAll ,180); };
-$('#svRec').onclick  =()=>{ closeSave();  saveRecord(); };
+$('#svRec').onclick=function(){ xRun(this,function(el){ var E=S.lang==='en'; XP.start(el,E?'Saving':'កំពុងរក្សាទុក'); setTimeout(function(){ XP.p(.6); }, 60);
+  setTimeout(function(){ try{ saveRecord(); XP.done(E?'Saved ✓':'រក្សាទុករួច ✓', (E?'Cloud · ':'ទុកលើពពក · ')+kh(S.recs.length)+'/'+kh(MAXREC)); }catch(e){ showErr('Record: '+(e&&e.message||e)); XP.fail(); } }, 420); }); };
 ['#btnSaveRec','#btnSaveRec2','#btnSaveRec3'].forEach(id=>{ const e=$(id); if(e) e.onclick=saveRecord; });
 $('#btnDiag').onclick=runDiag;
 $('#btnLang').onclick=()=>setLang(S.lang==='km'?'en':'km');
-$('#svClose').onclick=closeSave;
+$('#svClose').onclick=function(){ closeSave(); };
 $('#btnNoReview').onclick=openNoReview;
 $('#btnSignBack').onclick=function(){ go('home'); };
 $('#btnFarmBack').onclick=function(){ go('home'); };
@@ -4206,11 +4411,14 @@ $('#recMore').onclick=function(){ $('#recList').classList.toggle('all'); renderI
 $('#noClose').onclick=closeNoReview;
 $('#noShare').onclick=shareNoList;
 $('#noCopy').onclick=copyNoList;
-$('#svPdf').onclick =()=>{ closeSave(); makePdf(); };
-$('#svSharePdf').onclick=()=>{ closeSave(); makePdf('share'); };
-$('#svShareImg').onclick=()=>{ closeSave(); makeImages(); };
-$('#svXls').onclick =()=>{ closeSave(); toXlsx(); };
-$('#svJson').onclick=()=>{ closeSave(); backup(); };
+$('#svPdf').onclick=function(){ xRun(this,function(el){ XP.start(el,S.lang==='en'?'Preparing':'កំពុងរៀបចំ'); setTimeout(function(){ makePdf(); }, 260); }); };
+$('#svSharePdf').onclick=function(){ xRun(this,function(el){ XP.start(el,S.lang==='en'?'Preparing':'កំពុងរៀបចំ'); setTimeout(function(){ makePdf('share'); }, 260); }); };
+$('#svShareImg').onclick=function(){ xRun(this,function(el){ XP.start(el,S.lang==='en'?'Preparing':'កំពុងរៀបចំ'); setTimeout(function(){ makeImages(); }, 260); }); };
+function xQuick(el,fn,lbl){ var E=S.lang==='en'; XP.start(el,E?'Preparing':'កំពុងរៀបចំ'); setTimeout(function(){ XP.p(.45,E?'Building':'កំពុងបង្កើត'); }, 60);
+  setTimeout(function(){ XP.capture=lbl; try{ fn(); }catch(e){ XP.capture=false; showErr(lbl+': '+(e&&e.message||e)); XP.fail(); return; } if(XP.capture){ XP.capture=false; XP.fail(); } }, 380); }
+$('#svXls').onclick=function(){ xRun(this,function(el){ xQuick(el,toXlsx,'Excel'); }); };
+$('#svJson').onclick=function(){ xRun(this,function(el){ xQuick(el,backup,'Backup'); }); };
+$('#svX').onclick=function(){ closeSave(); };
 window.addEventListener('keydown',e=>{ if(e.key==='Escape'){ closeSave(); closeClear(); closeFileSheet(); closeSigPad(); closeNoReview(); closeStart(); } });
 $('#btnPrevSec').onclick=()=>{ if(S.cur>0) goSec(S.cur-1); else go('farm'); };
 $('#stPrev').onclick=()=>goSec(S.cur-1);
