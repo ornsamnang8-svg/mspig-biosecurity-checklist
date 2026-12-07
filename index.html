@@ -1209,6 +1209,10 @@ svg.ico{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stro
 #svClose.cx{color:#8a6200;border-color:#f0d27a;background:linear-gradient(150deg,#fffaf0,#fff1c9)}
 @media (prefers-reduced-motion:reduce){ #sheet.on .xin,[data-st=ready],[data-st=work] .xi .xspin{animation:none} }
 
+/* 2026-12-08: ប៊ូតុង «ចែករំលែក & ទាញយក» — លើទូរស័ព្ទ អក្សរចុះ ២ បន្ទាត់ ដើម្បីមិនរុញចំណងជើង */
+@media (max-width:560px){ .dlbtn{height:auto;min-height:38px;padding:3px 10px 3px 8px} .dlbtn span{display:block;max-width:74px;white-space:normal;font-size:11.5px;line-height:1.3;text-align:left} }
+@media (max-width:340px){ .dlbtn span{display:none} }
+
 /* ប៊ូតុងទាញយក (header) */
 .dlbtn{flex:0 0 auto;display:inline-flex;align-items:center;gap:5px;height:36px;padding:0 12px 0 9px;border-radius:12px;cursor:pointer;
   border:1px solid rgba(255,255,255,.35);color:#fff;font:700 12px/1 inherit;font-family:inherit;white-space:nowrap;
@@ -1403,7 +1407,7 @@ nav.bot{padding-bottom:calc(8px + var(--safe-b))}
       <div class="subrow"><p id="topSub">កសិដ្ឋាន M's PIG ACMC (Cambodia)</p><span class="syncchip hide" id="syncChip"></span></div>
     </div>
     <button class="iconbtn sm" id="btnLang" title="ភាសា / Language">EN</button>
-    <button class="dlbtn" id="btnSave" title="ទាញយក PDF / Excel / រូបភាព" aria-label="Download PDF / Excel / images"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="dl-arrow" d="M12 3.5v10.2M7.6 9.6 12 14l4.4-4.4"/><path d="M4.5 14.5v3.2a2.3 2.3 0 0 0 2.3 2.3h10.4a2.3 2.3 0 0 0 2.3-2.3v-3.2"/></svg><span data-i18n="dlBtn">ទាញយក</span></button>
+    <button class="dlbtn" id="btnSave" title="ចែករំលែក & ទាញយក · រូបភាព / PDF / Excel" aria-label="Share &amp; Download"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="dl-arrow" d="M12 3.5v10.2M7.6 9.6 12 14l4.4-4.4"/><path d="M4.5 14.5v3.2a2.3 2.3 0 0 0 2.3 2.3h10.4a2.3 2.3 0 0 0 2.3-2.3v-3.2"/></svg><span data-i18n="dlBtn">ចែករំលែក & ទាញយក</span></button>
   </div>
   <div class="pline"><div class="pbar"><i id="pbarFill"></i></div><span id="pbarL">០ / ១២១</span><b id="pbarR">០%</b></div>
 </div></header>
@@ -1674,12 +1678,11 @@ nav.bot{padding-bottom:calc(8px + var(--safe-b))}
 
 <div id="sheet">
   <div class="grab"></div>
-  <div class="xs-head"><span class="xs-ic"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path class="ia" d="M12 3.5v10.2M7.6 9.6 12 14l4.4-4.4"/><path d="M4.5 14.5v3.2a2.3 2.3 0 0 0 2.3 2.3h10.4a2.3 2.3 0 0 0 2.3-2.3v-3.2"/></svg></span><div class="xs-ht"><h3 id="xsTitle">ទាញយក · ចែករំលែក</h3><p class="sub" id="sheetSub"></p></div><button type="button" class="xs-x" id="svX" aria-label="close"><svg class="ico" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div class="xs-head"><span class="xs-ic"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path class="ia" d="M12 3.5v10.2M7.6 9.6 12 14l4.4-4.4"/><path d="M4.5 14.5v3.2a2.3 2.3 0 0 0 2.3 2.3h10.4a2.3 2.3 0 0 0 2.3-2.3v-3.2"/></svg></span><div class="xs-ht"><h3 id="xsTitle">ចែករំលែក & ទាញយក</h3><p class="sub" id="sheetSub"></p></div><button type="button" class="xs-x" id="svX" aria-label="close"><svg class="ico" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
   <div class="svsum xin" style="--i:0" id="svSum"></div>
   <div class="sv-hint" id="svHint" style="display:none"></div>
   <div class="xs-lbl xin" style="--i:1" id="xsL1">ផ្ញើ</div>
-  <button type="button" class="sv xo pri xin" style="--i:2" id="svSharePdf"><i class="xi"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path class="ia up" d="M12 3v11.5M8 7l4-4 4 4"/><path d="M5.5 11.5v7A2.5 2.5 0 0 0 8 21h8a2.5 2.5 0 0 0 2.5-2.5v-7"/></svg><svg class="xr" viewBox="0 0 36 36" aria-hidden="true"><circle class="bg" cx="18" cy="18" r="15"/><circle class="fg" cx="18" cy="18" r="15" pathLength="100"/></svg><svg class="xspin" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15" pathLength="100"/></svg><svg class="xck" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7.2" pathLength="1"/></svg></i><span class="xtx"><b>ចែករំលែក PDF</b><small></small></span><span class="xend">›</span></button>
-  <button type="button" class="sv xo xin yel" style="--i:3" id="svShareImg"><i class="xi"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15" rx="3"/><circle class="ia sun" cx="9" cy="10" r="1.8"/><path d="M21 15.5l-5-5-9.5 9"/></svg><svg class="xr" viewBox="0 0 36 36" aria-hidden="true"><circle class="bg" cx="18" cy="18" r="15"/><circle class="fg" cx="18" cy="18" r="15" pathLength="100"/></svg><svg class="xspin" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15" pathLength="100"/></svg><svg class="xck" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7.2" pathLength="1"/></svg></i><span class="xtx"><b>ចែករំលែកជារូបភាព</b><small></small></span><em class="xbadge">8K</em><span class="xend">›</span></button>
+  <button type="button" class="sv xo pri xin" style="--i:2" id="svShareImg"><i class="xi"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15" rx="3"/><circle class="ia sun" cx="9" cy="10" r="1.8"/><path d="M21 15.5l-5-5-9.5 9"/></svg><svg class="xr" viewBox="0 0 36 36" aria-hidden="true"><circle class="bg" cx="18" cy="18" r="15"/><circle class="fg" cx="18" cy="18" r="15" pathLength="100"/></svg><svg class="xspin" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15" pathLength="100"/></svg><svg class="xck" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7.2" pathLength="1"/></svg></i><span class="xtx"><b>ចែករំលែកជារូបភាព</b><small></small></span><em class="xbadge">8K</em><span class="xend">›</span></button>
   <div class="xs-lbl xin" style="--i:4" id="xsL2">រក្សាទុក</div>
   <div class="xgrid">
     <button type="button" class="xt xin" style="--i:5" id="svPdf"><i class="xi"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M14 3v5h5"/><path class="ia" d="M12 11v6M9.5 14.5 12 17l2.5-2.5"/></svg><svg class="xr" viewBox="0 0 36 36" aria-hidden="true"><circle class="bg" cx="18" cy="18" r="15"/><circle class="fg" cx="18" cy="18" r="15" pathLength="100"/></svg><svg class="xspin" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15" pathLength="100"/></svg><svg class="xck" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7.2" pathLength="1"/></svg></i><span class="xtx"><b>PDF</b><small></small></span></button>
@@ -1800,7 +1803,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
 </script>
 <script>
 /* ============ ចាប់កំហុស និងបង្ហាញឱ្យឃើញ (ជំនួសការស្ងាត់ស្ងៀម) ============ */
-var APP_VER='2026-11-30', ERRS=[];
+var APP_VER='2026-12-08', ERRS=[];
 function showErr(msg){
   ERRS.push(msg);
   var el=document.getElementById('errBar'); if(!el) return;
@@ -2850,7 +2853,7 @@ var LANG={
 km:{
  howCalc:'ℹ️ របៀបគិតពិន្ទុ', sigPeople:'អ្នកចុះហត្ថលេខា', extraInfo:'ព័ត៌មានបន្ថែម', setTitle:'ការកំណត់', viewMode:'រូបរាង',
  vAuto:'✨ ស្វ័យប្រវត្តិ', vPhone:'📱 ទូរស័ព្ទ', vPc:'💻 កុំព្យូទ័រ', backupT:'Backup (JSON)', shareT:'ចែករំលែក Link', copyLink:'📋 ចម្លង', clearT:'សម្អាតទិន្នន័យ',
- aboutApp:'អំពី App', tileSaveRec:'រក្សាទុក', dlBtn:'ទាញយក', moreDetail:'មើលលម្អិត', moreSet:'ច្រើនទៀត', newTaskRow:'ចាប់ផ្តើមការងារថ្មី', signOutRow:'ចាកចេញពីគណនី', admByUser:'👥 តាមអ្នកប្រើ', sharePdf:'ចែករំលែក PDF', svSharePdfSub:'ផ្ញើឯកសារ PDF ទៅ Telegram · Messenger · Gmail · Drive …', svShareImgSub:'មួយទំព័រ = មួយរូប · គុណភាព 8K ច្បាស់ពេញភ្នែក · ផ្ញើ Telegram បានភ្លាម', svRecSub:'ទុកលើពពក ដើម្បីបើកមើលវិញ (អតិបរមា ៨ ចុងក្រោយ)', noReview:'មើល ›', signOut:'↪ ចាកចេញ', adminT:'Admin · ទិន្នន័យគ្រប់កសិដ្ឋាន', admSearchPh:'ស្វែងរក អ៊ីមែល ឬ កសិដ្ឋាន…', tileExport:'PDF / Excel', tileRecs:'កំណត់ត្រា',
+ aboutApp:'អំពី App', tileSaveRec:'រក្សាទុក', dlBtn:'ចែករំលែក & ទាញយក', moreDetail:'មើលលម្អិត', moreSet:'ច្រើនទៀត', newTaskRow:'ចាប់ផ្តើមការងារថ្មី', signOutRow:'ចាកចេញពីគណនី', admByUser:'👥 តាមអ្នកប្រើ', sharePdf:'ចែករំលែក PDF', svSharePdfSub:'ផ្ញើឯកសារ PDF ទៅ Telegram · Messenger · Gmail · Drive …', svShareImgSub:'មួយទំព័រ = មួយរូប · គុណភាព 8K ច្បាស់ពេញភ្នែក · ផ្ញើ Telegram បានភ្លាម', svRecSub:'ទុកលើពពក ដើម្បីបើកមើលវិញ (អតិបរមា ៨ ចុងក្រោយ)', noReview:'មើល ›', signOut:'↪ ចាកចេញ', adminT:'Admin · ទិន្នន័យគ្រប់កសិដ្ឋាន', admSearchPh:'ស្វែងរក អ៊ីមែល ឬ កសិដ្ឋាន…', tileExport:'PDF / Excel', tileRecs:'កំណត់ត្រា',
  installShort:'<b>📲 ដំឡើងជា App៖</b> iPhone → Safari → Share → <b>Add to Home Screen</b> · Android → Chrome → ⋮ → <b>Add to Home screen</b>',
  appTitle:'ត្រួតពិនិត្យជីវៈសុវត្ថិភាព', appSub:"កសិដ្ឋាន M's PIG ACMC (Cambodia)",
  filled:'បំពេញ', of:'/', pts:'ពិន្ទុ', pts100:'ពិន្ទុ / ១០០', provPts:'បណ្តោះអាសន្ន / ១០០',
@@ -2909,7 +2912,7 @@ km:{
 en:{
  howCalc:'ℹ️ How the score works', sigPeople:'Signers', extraInfo:'More info', setTitle:'Settings', viewMode:'Layout',
  vAuto:'✨ Auto', vPhone:'📱 Phone', vPc:'💻 Desktop', backupT:'Backup (JSON)', shareT:'Share link', copyLink:'📋 Copy', clearT:'Clear data',
- aboutApp:'About', tileSaveRec:'Save', dlBtn:'Download', moreDetail:'Show details', moreSet:'More', newTaskRow:'Start a new audit', signOutRow:'Sign out', admByUser:'👥 By user', sharePdf:'Share PDF', svSharePdfSub:'Send the PDF to Telegram · Messenger · Gmail · Drive …', svShareImgSub:'One page = one image · sharp 8K quality · ready for Telegram', svRecSub:'Saved to the cloud to reopen later (latest 8)', noReview:'View ›', signOut:'↪ Sign out', adminT:'Admin · All farms', admSearchPh:'Search email or farm…', tileExport:'PDF / Excel', tileRecs:'Records',
+ aboutApp:'About', tileSaveRec:'Save', dlBtn:'Share & Download', moreDetail:'Show details', moreSet:'More', newTaskRow:'Start a new audit', signOutRow:'Sign out', admByUser:'👥 By user', sharePdf:'Share PDF', svSharePdfSub:'Send the PDF to Telegram · Messenger · Gmail · Drive …', svShareImgSub:'One page = one image · sharp 8K quality · ready for Telegram', svRecSub:'Saved to the cloud to reopen later (latest 8)', noReview:'View ›', signOut:'↪ Sign out', adminT:'Admin · All farms', admSearchPh:'Search email or farm…', tileExport:'PDF / Excel', tileRecs:'Records',
  installShort:'<b>📲 Install as app:</b> iPhone → Safari → Share → <b>Add to Home Screen</b> · Android → Chrome → ⋮ → <b>Add to Home screen</b>',
  appTitle:'Biosecurity Farm Audit', appSub:"M's PIG ACMC (Cambodia) Farm",
  filled:'Completed', of:'/', pts:'points', pts100:'points / 100', provPts:'provisional / 100',
@@ -4350,10 +4353,9 @@ var XP={el:null,busy:false,cx:false,res:null,capture:false,
 function xwait(ms){ return new Promise(function(r){ setTimeout(r,ms||0); }); }
 function xsTexts(){
   var E=(S.lang==='en'), set=XP.set;
-  $('#xsTitle').textContent=E?'Download · Share':'ទាញយក · ចែករំលែក';
+  $('#xsTitle').textContent=E?'Share & Download':'ចែករំលែក & ទាញយក';
   $('#xsL1').textContent=E?'Send to Telegram · Messenger · Gmail':'ផ្ញើទៅ Telegram · Messenger · Gmail';
   $('#xsL2').textContent=E?'Save':'រក្សាទុក';
-  set($('#svSharePdf'), E?'Share PDF':'ចែករំលែក PDF', E?'Same as the paper form · send in one tap':'ដូច Form ដើម · ផ្ញើបានភ្លាម');
   set($('#svShareImg'), null, E?'One page = one picture · opens right in Telegram':'មួយទំព័រ = មួយរូប · មើលភ្លាមក្នុង Telegram');
   set($('#svPdf'), 'PDF', E?'Save to this device':'រក្សាទុកក្នុងឧបករណ៍');
   set($('#svXls'), 'Excel', E?'.xlsx like the form':'.xlsx ដូច Form ដើម');
@@ -4412,7 +4414,6 @@ $('#noClose').onclick=closeNoReview;
 $('#noShare').onclick=shareNoList;
 $('#noCopy').onclick=copyNoList;
 $('#svPdf').onclick=function(){ xRun(this,function(el){ XP.start(el,S.lang==='en'?'Preparing':'កំពុងរៀបចំ'); setTimeout(function(){ makePdf(); }, 260); }); };
-$('#svSharePdf').onclick=function(){ xRun(this,function(el){ XP.start(el,S.lang==='en'?'Preparing':'កំពុងរៀបចំ'); setTimeout(function(){ makePdf('share'); }, 260); }); };
 $('#svShareImg').onclick=function(){ xRun(this,function(el){ XP.start(el,S.lang==='en'?'Preparing':'កំពុងរៀបចំ'); setTimeout(function(){ makeImages(); }, 260); }); };
 function xQuick(el,fn,lbl){ var E=S.lang==='en'; XP.start(el,E?'Preparing':'កំពុងរៀបចំ'); setTimeout(function(){ XP.p(.45,E?'Building':'កំពុងបង្កើត'); }, 60);
   setTimeout(function(){ XP.capture=lbl; try{ fn(); }catch(e){ XP.capture=false; showErr(lbl+': '+(e&&e.message||e)); XP.fail(); return; } if(XP.capture){ XP.capture=false; XP.fail(); } }, 380); }
