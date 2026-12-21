@@ -1409,7 +1409,7 @@ nav.bot{padding-bottom:calc(8px + var(--safe-b))}
     <button class="iconbtn sm" id="btnLang" title="ភាសា / Language">EN</button>
     <button class="dlbtn" id="btnSave" title="ចែករំលែក & ទាញយក · រូបភាព / PDF / Excel" aria-label="Share &amp; Download"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="dl-arrow" d="M12 3.5v10.2M7.6 9.6 12 14l4.4-4.4"/><path d="M4.5 14.5v3.2a2.3 2.3 0 0 0 2.3 2.3h10.4a2.3 2.3 0 0 0 2.3-2.3v-3.2"/></svg><span data-i18n="dlBtn">ចែករំលែក & ទាញយក</span></button>
   </div>
-  <div class="pline"><div class="pbar"><i id="pbarFill"></i></div><span id="pbarL">០ / ១២១</span><b id="pbarR">០%</b></div>
+  <div class="pline"><div class="pbar"><i id="pbarFill"></i></div><span id="pbarL">០ / ១២៣</span><b id="pbarR">០%</b></div>
 </div></header>
 
 <div id="iabBar"></div>
@@ -1645,7 +1645,7 @@ nav.bot{padding-bottom:calc(8px + var(--safe-b))}
       <b>៥.</b> ពិន្ទុផ្នែក = <code>មាន ÷ សំណួរគិតពិន្ទុ × ១០០</code><br>
       <b>៦.</b> ផ្នែកដែល N/A ទាំងអស់ → ដកចេញពីមធ្យមភាគ · ផ្នែក<b>មិនទាន់ចាប់ផ្តើម = ០ ពិន្ទុ</b><br>
       <b>៧.</b> ពិន្ទុសរុប = <code>មធ្យមភាគនៃពិន្ទុផ្នែក</code> (៧ ផ្នែកមានទម្ងន់ស្មើគ្នា)<br>
-      <b>៨.</b> ចំណាប់ថ្នាក់ចេញផ្លូវការ<b>លុះត្រាតែ</b>បំពេញគ្រប់ ១២១ សំណួរ
+      <b>៨.</b> ចំណាប់ថ្នាក់ចេញផ្លូវការ<b>លុះត្រាតែ</b>បំពេញគ្រប់ ១២៣ សំណួរ
     </div>
   </div>
 
@@ -1803,7 +1803,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
 </script>
 <script>
 /* ============ ចាប់កំហុស និងបង្ហាញឱ្យឃើញ (ជំនួសការស្ងាត់ស្ងៀម) ============ */
-var APP_VER='2026-12-08', ERRS=[];
+var APP_VER='2026-12-21', ERRS=[];
 function showErr(msg){
   ERRS.push(msg);
   var el=document.getElementById('errBar'); if(!el) return;
@@ -1828,7 +1828,7 @@ var LOGO_FULL_W = 932, LOGO_FULL_H = 167;
 
 /* ==========================================================
    ទិន្នន័យ Checklist — ដកស្រង់ពី "របាយការណ៍ត្រួតពិនិត្យជីវៈសុវត្ថិភាពកសិដ្ឋាន"
-   M'S PIG ACMC (CAMBODIA) CO., LTD.  |  ៧ ផ្នែក / ១២១ សំណួរ
+   M'S PIG ACMC (CAMBODIA) CO., LTD.  |  ៧ ផ្នែក / ១២៣ សំណួរ
    លេខរៀងត្រូវបានរៀបឡើងវិញ ១,២,៣... ដោយគ្មានចន្លោះ
    ========================================================== */
 const CLEAN_DEF = 'ស្អាត =គ្មានស្មៅរញ៉េរញ៉ៃ គ្មានសំរាម គ្មានកាកសំណល់ គ្មានក្លិន គ្មានការកខ្វក់កន្លែងណាមួយ';
@@ -1853,7 +1853,9 @@ const SECTIONS = [
  'បរិវេណចិញ្ចឹមជ្រូកមានអនាម័យ',
  'បរិវេណកសិដ្ឋានមានឡដុតសំរាម',
  'មានបង្គន់សម្រាប់បុគ្គលិកក្នុងបរិវេណចិញ្ចឹមសត្វ និងមានអនាម័យស្អាតជាប្រចាំ',
- 'មានទូ UV និងអាចប្រើប្រាស់បាន'
+ 'មានទូ UV និងអាចប្រើប្រាស់បាន',
+ 'មានស្លាកសញ្ញា ផលិតកម្ម ជីវៈសុវត្ថិភាព និង 5S គ្រប់ចំណុច',
+ 'មានការគ្រប់គ្រងស្មៅក្នុងបរិវេណកសិដ្ឋាន មិនឱ្យដុះវែង'
 ]},
 { id:'S2', rn:'II', icon:'🚛', name:'យានជំនិះ', note:'', orig:[1,2,4,6,7,9,10,11,12,13,15,16,17,18,19], items:[
  'មានឯកសារកត់ត្រាយាន្តជំនិះចេញចូល',
@@ -1972,7 +1974,7 @@ const SECTIONS = [
 ];
 const TOTAL_Q = SECTIONS.reduce((a,s)=>a+s.items.length,0);
 
-/* ================= ភាសាអង់គ្លេស — ឈ្មោះផ្នែក និងសំណួរទាំង ១២១ ================= */
+/* ================= ភាសាអង់គ្លេស — ឈ្មោះផ្នែក និងសំណួរទាំង ១២៣ ================= */
 (function(){
   var EN_SEC = ['Infrastructure','Vehicles','People','Pig Movement','Feed & Water','Hygiene','Pest Control'];
   var EN = [
@@ -1994,7 +1996,10 @@ const TOTAL_Q = SECTIONS.reduce((a,s)=>a+s.items.length,0);
   'Pig-rearing premises are hygienic',
   'Farm premises have a waste incinerator',
   'Toilets for staff in the animal area, cleaned regularly',
-  'UV cabinet available and working' ],
+  'UV cabinet available and working',
+  'Production, biosecurity and 5S signs are posted at every point',
+  'Grass inside the farm area is controlled and not allowed to grow long'
+],
 [ 'Record of vehicles entering and leaving',
   'Staff inspect, record and disinfect pig trucks, feed trucks and all vehicles on arrival at the farm',
   'Vehicle disinfection shed exists and works properly',
@@ -2223,7 +2228,7 @@ function toast(m){ const t=$('#toast'); t.textContent=m; t.classList.add('on'); 
         ផ្នែកមិនទាន់ចាប់ផ្តើម = ០ ពិន្ទុ (រាប់បញ្ចូលក្នុងមធ្យមភាគ)
    ៦. ពិន្ទុសរុប = មធ្យមភាគនៃពិន្ទុផ្នែក (ផ្នែកនីមួយៗមានទម្ងន់ស្មើគ្នា)
         បន្ថែម: ពិន្ទុថ្លឹងតាមសំណួរ = Σមាន ÷ Σapplicable × ១០០
-   ៧. ចំណាប់ថ្នាក់ចេញបានលុះត្រាតែបំពេញគ្រប់ ១២១ សំណួរ
+   ៧. ចំណាប់ថ្នាក់ចេញបានលុះត្រាតែបំពេញគ្រប់ ១២៣ សំណួរ
    ================================================================ */
 
 function secStat(si){
@@ -2342,7 +2347,7 @@ function _renderHome(){
   if(cc){
     if(!farmDone()) cc.innerHTML='<span class="cc-t"><small>'+(EN?'Step 1 — before the 7 sections':'ជំហានដំបូង — មុនផ្នែកទាំង ៧')+'</small><b>'+(EN?'Farm name · zone · date':'ព័ត៌មានកសិដ្ឋាន · តំបន់ · កាលបរិច្ឆេទ')+'</b></span><span class="cc-go">›</span>';
     else if(nextI<0 && sigCount()<3) cc.innerHTML='<span class="cc-t"><small>'+(EN?'All 7 sections done — last step':'ផ្នែកទាំង ៧ រួចរាល់ — ជំហានចុងក្រោយ')+'</small><b>'+(EN?'VIII. Signatures · ':'VIII. ចុះហត្ថលេខា · ')+kh(sigCount())+' / ៣</b></span><span class="cc-go">›</span>';
-    else if(nextI<0) cc.innerHTML='<span class="cc-t"><small>'+(EN?'All 121 questions answered':'បំពេញគ្រប់ ១២១ សំណួររួចរាល់')+'</small><b>'+(EN?'Finish &amp; share report':'បញ្ចប់ និងចែករំលែករបាយការណ៍')+'</b></span><span class="cc-go">›</span>';
+    else if(nextI<0) cc.innerHTML='<span class="cc-t"><small>'+(EN?'All 123 questions answered':'បំពេញគ្រប់ ១២៣ សំណួររួចរាល់')+'</small><b>'+(EN?'Finish &amp; share report':'បញ្ចប់ និងចែករំលែករបាយការណ៍')+'</b></span><span class="cc-go">›</span>';
     else { var ns=secStat(nextI), sc=SECTIONS[nextI];
       cc.innerHTML='<span class="cc-t"><small>'+(o.answered?(EN?'Continue where you left off':'បន្តពីកន្លែងដែលនៅសល់'):(EN?'Start the audit':'ចាប់ផ្តើមត្រួតពិនិត្យ'))+'</small><b>'+sc.rn+'. '+secName(sc)+' · '+kh(ns.answered)+' / '+kh(ns.total)+'</b></span><span class="cc-go">›</span>'; }
   }
@@ -2902,10 +2907,10 @@ km:{
  gA:'A — ល្អប្រសើរ', gB:'B — ល្អ', gC:'C — មធ្យម', gD:'D — ខ្សោយ', gF:'F — ធ្លាក់',
  dA:'រក្សាស្តង់ដារនេះឱ្យបានជាប់លាប់', dB:'នៅមានចំណុចតូចតាចត្រូវកែ', dC:'ត្រូវកែតម្រូវក្នុងរយៈពេល ១ ខែ',
  dD:'ហានិភ័យខ្ពស់ — ត្រូវកែបន្ទាន់', dF:'ហានិភ័យធ្ងន់ធ្ងរ — ត្រូវផ្អាកចលនា និងកែជាបន្ទាន់',
- gradePfx:'ចំណាប់ថ្នាក់ ', provTag:' (បណ្តោះអាសន្ន)', provDesc:'មិនទាន់ផ្លូវការ — ត្រូវបំពេញឱ្យគ្រប់ ១២១ សំណួរសិន',
+ gradePfx:'ចំណាប់ថ្នាក់ ', provTag:' (បណ្តោះអាសន្ន)', provDesc:'មិនទាន់ផ្លូវការ — ត្រូវបំពេញឱ្យគ្រប់ ១២៣ សំណួរសិន',
  tPdf:'📕 PDF រួចរាល់', tXls:'📊 Save Excel (.xlsx) រួចរាល់', tCsv:'📄 Save CSV រួចរាល់', tJson:'💾 Backup រួចរាល់',
  tPhoto:'📷 បានបញ្ចូលរូបភាព', tLangEn:'🌐 ប្តូរជាភាសាអង់គ្លេស',
- rulesHtml:'<b>១.</b> ផ្នែកនីមួយៗ = <b>១០០ ពិន្ទុ</b> ដាច់ដោយឡែក (តាម Form ដើម)<br>       <b>២.</b> សំណួរគិតពិន្ទុ = <code>សំណួរសរុប − N/A</code><br>       <b>៣.</b> ១ សំណួរ = <code>១០០ ÷ សំណួរគិតពិន្ទុ</code> (បូកគ្នាវិញ = ១០០ គត់)<br>       <b>៤.</b> មាន = ពេញពិន្ទុ · មិនមាន = ០ · <b>មិនទាន់បំពេញ = ០</b><br>       <b>៥.</b> ពិន្ទុផ្នែក = <code>មាន ÷ សំណួរគិតពិន្ទុ × ១០០</code><br>       <b>៦.</b> ផ្នែកដែល N/A ទាំងអស់ → គ្មានពិន្ទុ ហើយ<b>ដកចេញ</b>ពីមធ្យមភាគ (ផ្នែក<b>មិនទាន់ចាប់ផ្តើម</b> គិតជា <b>០ ពិន្ទុ</b>)<br>       <b>៧.</b> ពិន្ទុសរុប = <code>មធ្យមភាគនៃពិន្ទុផ្នែក</code> (៧ ផ្នែកមានទម្ងន់ស្មើគ្នា)<br>       <b>៨.</b> ចំណាប់ថ្នាក់ចេញផ្លូវការ<b>លុះត្រាតែ</b>បំពេញគ្រប់ ១២១ សំណួរ',
+ rulesHtml:'<b>១.</b> ផ្នែកនីមួយៗ = <b>១០០ ពិន្ទុ</b> ដាច់ដោយឡែក (តាម Form ដើម)<br>       <b>២.</b> សំណួរគិតពិន្ទុ = <code>សំណួរសរុប − N/A</code><br>       <b>៣.</b> ១ សំណួរ = <code>១០០ ÷ សំណួរគិតពិន្ទុ</code> (បូកគ្នាវិញ = ១០០ គត់)<br>       <b>៤.</b> មាន = ពេញពិន្ទុ · មិនមាន = ០ · <b>មិនទាន់បំពេញ = ០</b><br>       <b>៥.</b> ពិន្ទុផ្នែក = <code>មាន ÷ សំណួរគិតពិន្ទុ × ១០០</code><br>       <b>៦.</b> ផ្នែកដែល N/A ទាំងអស់ → គ្មានពិន្ទុ ហើយ<b>ដកចេញ</b>ពីមធ្យមភាគ (ផ្នែក<b>មិនទាន់ចាប់ផ្តើម</b> គិតជា <b>០ ពិន្ទុ</b>)<br>       <b>៧.</b> ពិន្ទុសរុប = <code>មធ្យមភាគនៃពិន្ទុផ្នែក</code> (៧ ផ្នែកមានទម្ងន់ស្មើគ្នា)<br>       <b>៨.</b> ចំណាប់ថ្នាក់ចេញផ្លូវការ<b>លុះត្រាតែ</b>បំពេញគ្រប់ ១២៣ សំណួរ',
  shareHtml:'<b>✅ ចែករំលែកតាម Link ផ្លូវការ</b> (ចុច «ចម្លង» រួចផ្ញើតាម Telegram / Email)<div class="linkbox"><code>https://mspig-biosecurity-checklist.vercel.app</code><button data-copy="https://mspig-biosecurity-checklist.vercel.app/">📋 ចម្លង</button></div><div class="linkbox"><code>https://ornsamnang8-svg.github.io/mspig-biosecurity-checklist/</code><button data-copy="https://ornsamnang8-svg.github.io/mspig-biosecurity-checklist/">📋 ចម្លង</button></div>អ្នកទទួលបើក link → ប្រើបានភ្លាម · Save PDF / Excel / រូបភាព បានគ្រប់មុខងារ · ទិន្នន័យរបស់គេនៅក្នុងទូរស័ព្ទគេ (មិនចែកគ្នាទេ)។<br><br><b>📱 បើ link បើកក្នុង Telegram / Facebook</b> — browser ក្នុង App ទាំងនោះ<b>រក្សាទុកឯកសារមិនសូវបាន</b>។ App នឹងប្រើផ្ទាំង <b>Share</b> ជំនួស ឬសូមចុច <b>⋯ → Open in Safari / Chrome</b> រួចធ្វើ Save ម្តងទៀត។<br><br><b>📄 ផ្ញើឯកសារផ្ទាល់</b> (ដើរ offline ១០០%) — ផ្ញើ <code>index.html</code> តាម Telegram/Email → អ្នកទទួល <b>Download</b> → ចុចពីរដងបើក។<br><br><b>❌ កុំប្រើ Google Drive link</b> — Drive បង្ហាញត្រឹមទំព័រ preview ដែលធ្វើឱ្យ App ដំណើរការមិនពេញលេញ ហើយរក្សាទុកស្វ័យប្រវត្តិក៏មិនដើរ។',
  installHtml:'<b>📱 iPhone / iPad (Safari)</b><br>       ១. បើកឯកសារនេះដោយ <b>Safari</b> (មិនមែន Chrome)<br>       ២. ចុចរូប <b>􀈂 Share</b> ខាងក្រោមអេក្រង់<br>       ៣. រំកិលចុះ ចុច <b>Add to Home Screen</b><br>       ៤. ចុច <b>Add</b> → រូប App នឹងលេចលើអេក្រង់ដើម<br>       <span style="opacity:.8">💡 បើផ្ញើតាម Telegram សូមចុច «Open in Safari» ជាមុនសិន</span><br><br>       <b>🤖 Android (Chrome)</b><br>       ១. បើកដោយ <b>Chrome</b> → ចុច <b>⋮</b> ខាងលើស្តាំ<br>       ២. ចុច <b>Add to Home screen</b> → <b>Add</b><br><br>       <b>💻 កុំព្យូទ័រ</b> — ចុចពីរដងលើឯកសារ ឬអូសដាក់ក្នុង Browser'
 },
@@ -2961,10 +2966,10 @@ en:{
  gA:'A — Excellent', gB:'B — Good', gC:'C — Average', gD:'D — Poor', gF:'F — Fail',
  dA:'Maintain this standard consistently', dB:'A few minor items to fix', dC:'Must be corrected within 1 month',
  dD:'High risk — correct urgently', dF:'Severe risk — halt movement and correct immediately',
- gradePfx:'Grade ', provTag:' (provisional)', provDesc:'Not official yet — all 121 questions must be answered',
+ gradePfx:'Grade ', provTag:' (provisional)', provDesc:'Not official yet — all 123 questions must be answered',
  tPdf:'📕 PDF saved', tXls:'📊 Excel (.xlsx) saved', tCsv:'📄 CSV saved', tJson:'💾 Backup saved',
  tPhoto:'📷 Photo added', tLangEn:'🌐 Switched to Khmer',
- rulesHtml:'<b>1.</b> Each section = <b>100 points</b>, independent (as in the original form)<br><b>2.</b> Applicable questions = <code>total questions − N/A</code><br><b>3.</b> 1 question = <code>100 ÷ applicable</code> (sums to exactly 100)<br><b>4.</b> Yes = full points · No = 0 · <b>Not answered = 0</b><br><b>5.</b> Section score = <code>Yes ÷ applicable × 100</code><br><b>6.</b> A section that is all N/A is <b>excluded</b> from the average · a section not started scores <b>0</b><br><b>7.</b> Total score = <code>average of the section scores</code> (all 7 sections weighted equally)<br><b>8.</b> The grade becomes official <b>only</b> when all 121 questions are answered',
+ rulesHtml:'<b>1.</b> Each section = <b>100 points</b>, independent (as in the original form)<br><b>2.</b> Applicable questions = <code>total questions − N/A</code><br><b>3.</b> 1 question = <code>100 ÷ applicable</code> (sums to exactly 100)<br><b>4.</b> Yes = full points · No = 0 · <b>Not answered = 0</b><br><b>5.</b> Section score = <code>Yes ÷ applicable × 100</code><br><b>6.</b> A section that is all N/A is <b>excluded</b> from the average · a section not started scores <b>0</b><br><b>7.</b> Total score = <code>average of the section scores</code> (all 7 sections weighted equally)<br><b>8.</b> The grade becomes official <b>only</b> when all 123 questions are answered',
  shareHtml:'<b>✅ Share the official link</b> (tap “Copy”, then send it by Telegram / Email)<div class="linkbox"><code>https://mspig-biosecurity-checklist.vercel.app</code><button data-copy="https://mspig-biosecurity-checklist.vercel.app/">📋 Copy</button></div><div class="linkbox"><code>https://ornsamnang8-svg.github.io/mspig-biosecurity-checklist/</code><button data-copy="https://ornsamnang8-svg.github.io/mspig-biosecurity-checklist/">📋 Copy</button></div>Anyone who opens the link can use the app right away, with every export (PDF / Excel / CSV) available. Their data stays on their own phone (nothing is shared).<br><br><b>📱 If the link opens inside Telegram / Facebook</b> — those in-app browsers often <b>cannot save files</b>. The app falls back to the <b>Share</b> sheet, or tap <b>⋯ → Open in Safari / Chrome</b> and save again.<br><br><b>📄 Send the file itself</b> (works 100% offline) — send <code>index.html</code> by Telegram/Email → the other person taps <b>Download</b> → double-click to open.<br><br><b>❌ Do not share a Google Drive link</b> — Drive only shows a preview page, so the app does not run properly and auto-save will not work.',
  installHtml:'<b>📱 iPhone / iPad (Safari)</b><br>1. Open this file in <b>Safari</b> (not Chrome)<br>2. Tap the <b>􀈂 Share</b> icon at the bottom<br>3. Scroll down and tap <b>Add to Home Screen</b><br>4. Tap <b>Add</b> → the app icon appears on your home screen<br><span style="opacity:.8">💡 If it arrived via Telegram, tap “Open in Safari” first</span><br><br><b>🤖 Android (Chrome)</b><br>1. Open in <b>Chrome</b> → tap <b>⋮</b> top right<br>2. Tap <b>Add to Home screen</b> → <b>Add</b><br><br><b>💻 Computer</b> — double-click the file, or drag it into a browser window'
 }};
@@ -3906,7 +3911,7 @@ function runDiag(){
   var E=(S.lang==='en');
   var rows=[
     [E?'App version':'កំណែ App', APP_VER],
-    [E?'Sections / questions':'ផ្នែក / សំណួរ', kh(SECTIONS.length)+' / '+kh(qCount) + (qCount===121?' ✅':' ❌')],
+    [E?'Sections / questions':'ផ្នែក / សំណួរ', kh(SECTIONS.length)+' / '+kh(qCount) + (qCount===123?' ✅':' ❌')],
     [E?'Opened via':'របៀបបើក', proto + (proto==='file:'?(E?' (local file ✅)':' (ឯកសារក្នុងម៉ាស៊ីន ✅)'):(E?' (web)':' (តាមអ៊ីនធឺណិត)'))],
     [E?'Inside an iframe':'ក្នុងស៊ុម (iframe)', framed ? (E?'Yes ⚠️ (like Google Drive preview)':'បាទ ⚠️ (ដូច Google Drive preview)') : (E?'No ✅':'ទេ ✅')],
     [E?'Browser':'Browser', ENV.inApp ? (E?'In-app ('+ENV.app+') ⚠️ — open in '+(ENV.ios?'Safari':'Chrome')+' for best results':'ក្នុង App ('+ENV.app+') ⚠️ — សូមបើកក្នុង '+(ENV.ios?'Safari':'Chrome')) : (ENV.standalone?(E?'Installed app ✅':'App ដំឡើងរួច ✅'):(E?'Normal ✅':'ធម្មតា ✅'))],
