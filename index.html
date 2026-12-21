@@ -1204,6 +1204,7 @@ svg.ico{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stro
 @keyframes xUp{0%{transform:translateY(0)}45%{transform:translateY(-3px)}100%{transform:translateY(0)}}
 /* ចូលជាជួរៗ */
 #sheet.on .xin{animation:riseIn .5s var(--spring) both;animation-delay:calc(var(--i,0)*35ms + 70ms)}
+.xbadge.lnk{background:#e7f4ec;color:var(--g-deep);box-shadow:none;border:1px solid rgba(14,122,63,.25)}
 /* ប៊ូតុង ទាញយក (header): ចុច = ព្រួញធ្លាក់ */
 .dlbtn.tap .dl-arrow{animation:dlDrop .6s var(--spring)}
 #svClose.cx{color:#8a6200;border-color:#f0d27a;background:linear-gradient(150deg,#fffaf0,#fff1c9)}
@@ -1683,6 +1684,7 @@ nav.bot{padding-bottom:calc(8px + var(--safe-b))}
   <div class="sv-hint" id="svHint" style="display:none"></div>
   <div class="xs-lbl xin" style="--i:1" id="xsL1">ផ្ញើ</div>
   <button type="button" class="sv xo pri xin" style="--i:2" id="svShareImg"><i class="xi"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15" rx="3"/><circle class="ia sun" cx="9" cy="10" r="1.8"/><path d="M21 15.5l-5-5-9.5 9"/></svg><svg class="xr" viewBox="0 0 36 36" aria-hidden="true"><circle class="bg" cx="18" cy="18" r="15"/><circle class="fg" cx="18" cy="18" r="15" pathLength="100"/></svg><svg class="xspin" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15" pathLength="100"/></svg><svg class="xck" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7.2" pathLength="1"/></svg></i><span class="xtx"><b>ចែករំលែកជារូបភាព</b><small></small></span><em class="xbadge">8K</em><span class="xend">›</span></button>
+  <button type="button" class="sv xo xin" style="--i:3" id="svShareXls"><i class="xi"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4" width="17" height="16" rx="2.5"/><path d="M3.5 9.5h17M3.5 14.5h17M9.5 4v16"/><path class="ia" d="M13 12l3 0"/></svg><svg class="xr" viewBox="0 0 36 36" aria-hidden="true"><circle class="bg" cx="18" cy="18" r="15"/><circle class="fg" cx="18" cy="18" r="15" pathLength="100"/></svg><svg class="xspin" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15" pathLength="100"/></svg><svg class="xck" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7.2" pathLength="1"/></svg></i><span class="xtx"><b>ចែករំលែក Excel</b><small></small></span><em class="xbadge lnk">Link</em><span class="xend">›</span></button>
   <div class="xs-lbl xin" style="--i:4" id="xsL2">រក្សាទុក</div>
   <div class="xgrid">
     <button type="button" class="xt xin" style="--i:5" id="svPdf"><i class="xi"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M14 3v5h5"/><path class="ia" d="M12 11v6M9.5 14.5 12 17l2.5-2.5"/></svg><svg class="xr" viewBox="0 0 36 36" aria-hidden="true"><circle class="bg" cx="18" cy="18" r="15"/><circle class="fg" cx="18" cy="18" r="15" pathLength="100"/></svg><svg class="xspin" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15" pathLength="100"/></svg><svg class="xck" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7.2" pathLength="1"/></svg></i><span class="xtx"><b>PDF</b><small></small></span></button>
@@ -1803,7 +1805,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
 </script>
 <script>
 /* ============ ចាប់កំហុស និងបង្ហាញឱ្យឃើញ (ជំនួសការស្ងាត់ស្ងៀម) ============ */
-var APP_VER='2026-12-21', ERRS=[];
+var APP_VER='2026-12-21b', ERRS=[];
 function showErr(msg){
   ERRS.push(msg);
   var el=document.getElementById('errBar'); if(!el) return;
@@ -2748,6 +2750,7 @@ function isTgt(){ return S.lang==='en'; }
    3) browser ក្នុង App ដែលគ្មាន Share → ផ្ទាំងជំនួយ (ទាញយកម្តងទៀត · បើកក្នុង Chrome/Safari · ចម្លង link)          */
 var LASTFILE=null;
 function deliver(blob,name,okMsg){
+  if(window.__grab){ var gf=window.__grab; window.__grab=null; gf(blob,String(name),okMsg); return; }
   if(XP.capture){ var lb=XP.capture; XP.capture=false; XP.ready({blobs:[blob],names:[String(name)],msg:okMsg,kind:'save',label:lb}); return; }
   name=String(name).replace(/[\\/:*?"<>|]/g,'-');
   var file=null; try{ file=new File([blob],name,{type:(blob.type||'application/octet-stream').split(';')[0]}); }catch(e){}
@@ -3278,8 +3281,7 @@ function formModel(){
     thNo:L?'No.':'ល.រ', thDesc:L?'Description':'បរិយាយ', thYes:L?'Yes':'មាន',
     thNo2:L?'No':'មិនមាន', thPts:L?'Score':'ពិន្ទុ', thOther:L?'Remark':'ផ្សេងៗ',
     lblCmt:L?'Comment÷':'បរិយាយ÷',
-    warn: o.complete?'':(L?('⚠ NOT COMPLETE — '+(o.total-o.answered)+' question(s) remaining'):
-                           ('⚠ មិនទាន់បញ្ចប់ — នៅសល់ '+(o.total-o.answered)+' សំណួរ')),
+    warn: '',   /* 2026-12-21: លោក សំណាង — កុំបង្ហាញ «មិនទាន់បញ្ចប់ — នៅសល់ … សំណួរ» លើក្រដាស/ឯកសារនាំចេញ */
     sig:SIGKEYS.map(function(k){ var g=sigOf(k);
           return { k:k, l:sigLabel(k,L), n:S.info[k]||'', img:(g&&/^data:image\/png/.test(g.d))?g.d:'', w:g?g.w:0, h:g?g.h:0 }; }),
     secs:[] };
@@ -4312,6 +4314,55 @@ function movePill(){
 window.addEventListener('resize',function(){ clearTimeout(window.__pillT); window.__pillT=setTimeout(movePill,120); });
 setTimeout(movePill,300);
 
+/* ================= ចែករំលែក Excel ជា Link (Chrome Android មិនឱ្យ Share ឯកសារ .xlsx) ================= */
+var XLS_BUCKET='excel-share', XLS_DAYS=7;
+function xlsLinkJob(el){
+  var E=(S.lang==='en');
+  XP.start(el, E?'Building Excel':'កំពុងបង្កើត Excel');
+  if(!sb || !ME || !ME.id){ setTimeout(function(){ XP.fail(E?'Sign in with Google first':'សូម Sign in ជាមុនសិន'); },300); return; }
+  if(!navigator.onLine){ setTimeout(function(){ XP.fail(E?'Needs internet':'ត្រូវការអ៊ីនធឺណិត'); },300); return; }
+  setTimeout(function(){
+    var got=null;
+    window.__grab=function(blob,name){ got={blob:blob,name:name}; };
+    try{ toXlsx(); }catch(e){ window.__grab=null; showErr('Excel: '+(e&&e.message||e)); XP.fail(); return; }
+    window.__grab=null;
+    if(!got){ XP.fail(); return; }
+    XP.p(.3, E?'Uploading':'កំពុងបញ្ជូនទៅ Cloud');
+    var path=ME.id+'/'+Date.now()+'_'+Math.random().toString(36).slice(2,8)+'.xlsx', st=sb.storage.from(XLS_BUCKET);
+    st.upload(path, got.blob, {contentType:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', upsert:false})
+      .then(function(r){ if(r.error) throw r.error; XP.check(); XP.p(.8, E?'Making link':'កំពុងបង្កើត Link');
+        return st.createSignedUrl(path, XLS_DAYS*86400, {download:got.name}); })
+      .then(function(r){ if(r.error) throw r.error; XP.check();
+        XP.ready({blobs:[got.blob], names:[got.name], kind:'link', url:r.data.signedUrl,
+          label:'Excel · Link · '+(E?XLS_DAYS+' days':kh(XLS_DAYS)+' ថ្ងៃ')});
+        xlsCleanup(); })
+      .catch(function(e){ if(e && e.xcancel) return; showErr('Excel link: '+(e&&e.message||e));
+        XP.fail(E?'Upload failed — check internet':'បញ្ជូនមិនបាន — សូមពិនិត្យអ៊ីនធឺណិត'); });
+  }, 300);
+}
+function xlsCleanup(){   /* លុប Link ចាស់ៗរបស់ខ្លួន (លើស ៧ ថ្ងៃ) */
+  try{ var st=sb.storage.from(XLS_BUCKET);
+    st.list(ME.id,{limit:100,sortBy:{column:'created_at',order:'asc'}}).then(function(r){
+      if(!r || r.error || !r.data) return; var lim=Date.now()-XLS_DAYS*86400000;
+      var old=r.data.filter(function(f){ return f.created_at && Date.parse(f.created_at)<lim; }).map(function(f){ return ME.id+'/'+f.name; });
+      if(old.length) st.remove(old);
+    }).catch(function(){});
+  }catch(e){}
+}
+function shareXlsLink(res){
+  var E=(S.lang==='en'), url=res.url;
+  var head=(E?'📊 Biosecurity farm audit — Excel (same as the original form)':'📊 របាយការណ៍ត្រួតពិនិត្យជីវៈសុវត្ថិភាព — Excel (ដូច Form ដើម)')
+    +'\n'+(S.info.farm||'')+(S.info.date?' · '+fmtDate(S.info.date):'')
+    +'\n'+(E?'Tap to download (link works '+XLS_DAYS+' days):':'ចុចដើម្បីទាញយក (Link ប្រើបាន '+kh(XLS_DAYS)+' ថ្ងៃ)៖');
+  var tg=function(){ try{ if(navigator.clipboard) navigator.clipboard.writeText(head+'\n'+url).catch(function(){}); }catch(e){}
+    window.open('https://t.me/share/url?url='+encodeURIComponent(url)+'&text='+encodeURIComponent(head),'_blank');
+    toast(E?'🔗 Link copied — opening Telegram':'🔗 បានចម្លង Link — កំពុងបើក Telegram'); };
+  if(navigator.share){
+    navigator.share({title:res.names[0], text:head+'\n'+url}).then(function(){ toast(E?'✅ Excel link sent':'✅ បានផ្ញើ Link Excel'); })
+      .catch(function(e){ if(e && e.name==='AbortError') return; tg(); });
+  } else tg();
+}
+
 /* ================= ផ្ទាំងទាញយក: ដំណើរការរលូន (រង្វង់ % → ✓ → ចុចផ្ញើ) ================= */
 var XP={el:null,busy:false,cx:false,res:null,capture:false,
   T:function(){ return S.lang==='en'; },
@@ -4333,9 +4384,9 @@ var XP={el:null,busy:false,cx:false,res:null,capture:false,
     var el=this.el, E=this.T(); this.res=res; this.idle(); if(!el){ XP.deliver(res); return; }
     this.p(1); el.style.setProperty('--pf','0');
     var what=res.label+' · '+this.size(res);
-    if(this.needTap()){
+    if(this.needTap() || res.kind==='link'){
       el.setAttribute('data-st','ready');
-      this.set(el, res.kind==='share' ? (E?'Ready — tap to send':'រួចរាល់ — ចុចដើម្បីផ្ញើ') : (E?'Ready — tap to save':'រួចរាល់ — ចុចដើម្បីរក្សាទុក'), what);
+      this.set(el, (res.kind==='share'||res.kind==='link') ? (E?'Ready — tap to send':'រួចរាល់ — ចុចដើម្បីផ្ញើ') : (E?'Ready — tap to save':'រួចរាល់ — ចុចដើម្បីរក្សាទុក'), what);
       try{ navigator.vibrate && navigator.vibrate(18); }catch(e){}
     } else {
       el.setAttribute('data-st','done');
@@ -4344,7 +4395,7 @@ var XP={el:null,busy:false,cx:false,res:null,capture:false,
       setTimeout(function(){ if(!XP.busy && XP.el===el) closeSave(); }, 1300);
     }
   },
-  deliver:function(res){ if(res.kind==='share' || res.blobs.length>1) shareFiles(res.blobs,res.names,res.msg); else deliver(res.blobs[0],res.names[0],res.msg); },
+  deliver:function(res){ if(res.kind==='link'){ shareXlsLink(res); return; } if(res.kind==='share' || res.blobs.length>1) shareFiles(res.blobs,res.names,res.msg); else deliver(res.blobs[0],res.names[0],res.msg); },
   fire:function(){ var r=this.res; if(!r) return; this.res=null; closeSave(); XP.deliver(r); },
   done:function(b,sm){ var el=this.el; this.idle(); if(!el) return; el.setAttribute('data-st','done'); this.p(1); el.style.setProperty('--pf','0'); this.set(el,b,sm);
     setTimeout(function(){ if(!XP.busy && XP.el===el) closeSave(); }, 1000); },
@@ -4362,6 +4413,7 @@ function xsTexts(){
   $('#xsL1').textContent=E?'Send to Telegram · Messenger · Gmail':'ផ្ញើទៅ Telegram · Messenger · Gmail';
   $('#xsL2').textContent=E?'Save':'រក្សាទុក';
   set($('#svShareImg'), null, E?'One page = one picture · opens right in Telegram':'មួយទំព័រ = មួយរូប · មើលភ្លាមក្នុង Telegram');
+  set($('#svShareXls'), E?'Share Excel':'ចែករំលែក Excel', E?'Same as the original form · sent as a link · works 7 days':'ដូច Form ដើម · ផ្ញើជា Link · ប្រើបាន ៧ ថ្ងៃ');
   set($('#svPdf'), 'PDF', E?'Save to this device':'រក្សាទុកក្នុងឧបករណ៍');
   set($('#svXls'), 'Excel', E?'.xlsx like the form':'.xlsx ដូច Form ដើម');
   set($('#svRec'), E?'Record':'កំណត់ត្រា', (E?'Cloud · ':'ទុកលើពពក · ')+kh(S.recs.length)+'/'+kh(MAXREC));
@@ -4422,6 +4474,7 @@ $('#svPdf').onclick=function(){ xRun(this,function(el){ XP.start(el,S.lang==='en
 $('#svShareImg').onclick=function(){ xRun(this,function(el){ XP.start(el,S.lang==='en'?'Preparing':'កំពុងរៀបចំ'); setTimeout(function(){ makeImages(); }, 260); }); };
 function xQuick(el,fn,lbl){ var E=S.lang==='en'; XP.start(el,E?'Preparing':'កំពុងរៀបចំ'); setTimeout(function(){ XP.p(.45,E?'Building':'កំពុងបង្កើត'); }, 60);
   setTimeout(function(){ XP.capture=lbl; try{ fn(); }catch(e){ XP.capture=false; showErr(lbl+': '+(e&&e.message||e)); XP.fail(); return; } if(XP.capture){ XP.capture=false; XP.fail(); } }, 380); }
+$('#svShareXls').onclick=function(){ xRun(this,function(el){ xlsLinkJob(el); }); };
 $('#svXls').onclick=function(){ xRun(this,function(el){ xQuick(el,toXlsx,'Excel'); }); };
 $('#svJson').onclick=function(){ xRun(this,function(el){ xQuick(el,backup,'Backup'); }); };
 $('#svX').onclick=function(){ closeSave(); };
