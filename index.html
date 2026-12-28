@@ -1822,7 +1822,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
 </script>
 <script>
 /* ============ ចាប់កំហុស និងបង្ហាញឱ្យឃើញ (ជំនួសការស្ងាត់ស្ងៀម) ============ */
-var APP_VER='2026-12-28', ERRS=[];
+var APP_VER='2026-12-28b', ERRS=[];
 function showErr(msg){
   ERRS.push(msg);
   var el=document.getElementById('errBar'); if(!el) return;
@@ -3422,7 +3422,7 @@ function openSave(){
       : '📱 Browser ក្នុង <b>'+ENV.app+'</b>៖ ឯកសារនឹងបើកផ្ទាំង <b>Share</b> → ជ្រើស <b>Save to Files</b> ឬ ផ្ញើតាម Telegram។ បើគ្មានអ្វីកើតឡើង សូមបើកក្នុង <b>'+(ENV.ios?'Safari':'Chrome')+'</b> (⋯ → Open in browser)។';
   } else hint.style.display='none';
   if(!XP.busy) XP.resetAll(); xsTexts();
-  setTimeout(function(){ var f=function(){ try{ if($('#sheet').classList.contains('on')){ window.__imgN=reportPageCount(); xsTexts(); } }catch(e){} }; if(window.requestIdleCallback) requestIdleCallback(f,{timeout:800}); else f(); }, 950);
+  setTimeout(function(){ var f=function(){ try{ if($('#sheet').classList.contains('on')){ window.__imgN=reportPageCount(); xsTexts(); if(imgReady()) preNote(1); setTimeout(xPrerender,250); } }catch(e){} }; if(window.requestIdleCallback) requestIdleCallback(f,{timeout:800}); else f(); }, 950);
   var g=gradeOf(o.score,o.complete), ss=$('#svSum');
   if(ss) ss.innerHTML='<div class="svs-l"><small>'+(o.complete?(en?'Official score':'ពិន្ទុផ្លូវការ'):(en?'Score now':'ពិន្ទុពេលនេះ'))+'</small><b>'+(o.score===null?'–':fx(o.score))+'</b></div>'
     +'<div class="svs-r"><span class="svs-g">'+esc(g.t)+'</span><span>'+kh(o.yes)+' '+T().yes+' · '+kh(o.no)+' '+T().no+(o.na?' · N/A '+kh(o.na):'')+'</span><span>'+kh(o.answered)+' / '+kh(o.total)+'</span></div>';
@@ -4049,20 +4049,24 @@ function canvasToBlob(cv,q){
     catch(e){ rej(e); }
   });
 }
-function makeImages(){
+function makeImages(silent){
   if(PDF_BUSY) return;
   var E=isTgt();
-  if(typeof html2canvas!=='function'){ toast(E?'⚠️ Image engine missing':'⚠️ គ្មានម៉ាស៊ីនបង្កើតរូបភាព'); return; }
+  if(typeof html2canvas!=='function'){ if(silent) return; toast(E?'⚠️ Image engine missing':'⚠️ គ្មានម៉ាស៊ីនបង្កើតរូបភាព'); return; }
   PDF_BUSY=true;
   var busyT=$('#pdfBusyT');
   busyT.textContent=E?'⏳ Preparing 8K images…':'⏳ កំពុងរៀបចំរូបភាព 8K…';
-  if(!XP.busy) $('#pdfBusy').classList.add('on');
-  var UE=(S.lang==='en');
+  if(!XP.busy && !silent) $('#pdfBusy').classList.add('on');
+  var UE=(S.lang==='en'), pkey=imgKey();
+  if(silent){ IMGPRE.running=true; IMGPRE.cancel=false; }
+  var mine=function(){ return XP.busy && XP.el && XP.el.id==='svShareImg'; };
+  var chk=function(){ XP.check(); if(silent && !mine() && (IMGPRE.cancel || !$('#sheet').classList.contains('on'))) throw {xcancel:1}; };
+  var prog=function(f,t){ if(mine()) XP.p(f,t); else if(silent) preNote(f); };
   var rep=$('#report'), host=document.createElement('div'), blobs=[], names=[], usedLong=0;
   var restore=function(){
     try{ document.body.appendChild(rep); }catch(e){}
     try{ host.remove(); var pw=document.getElementById('pdfWrap'); if(pw) pw.remove(); }catch(e){}
-    $('#pdfBusy').classList.remove('on'); PDF_BUSY=false;
+    $('#pdfBusy').classList.remove('on'); PDF_BUSY=false; IMGPRE.running=false;
   };
   var base=fname('pdf').replace(/\.pdf$/,'');
   loadReportFonts().then(function(){
@@ -4071,10 +4075,10 @@ function makeImages(){
     return new Promise(function(r){ setTimeout(r,80); });
   }).then(function(){
     var pages=[].slice.call(rep.querySelectorAll('.rpage')), chain=Promise.resolve(), n=pages.length;
-    XP.p(.06, UE?'Image 1 / '+n:'រូបភាព ១ / '+kh(n));
+    prog(.06, UE?'Image 1 / '+n:'រូបភាព ១ / '+kh(n));
     pages.forEach(function(pg,pi){
       chain=chain.then(function(){ return xwait(40); }).then(function(){
-        XP.check();
+        chk();
         var r=pg.getBoundingClientRect(), W=Math.round(r.width), H=Math.round(r.height);
         var ladder=[IMG_LONG,5760,4096,3072];
         if(ENV.ios){ var Lmax=Math.floor(Math.sqrt(IOS_MAX_AREA*0.97*H/W));   /* iPhone ≈ 5K */
@@ -4083,7 +4087,7 @@ function makeImages(){
         var tryAt=function(k){
           var L=ladder[k], sc=L/Math.max(W,H);
           busyT.textContent=(E?'⏳ Image ':'⏳ រូបភាព ')+kh(pi+1)+' / '+kh(n)+' · '+imgQ(L)+'…';
-          XP.p(.06+.9*pi/n, (UE?'Image '+(pi+1)+' / '+n:'រូបភាព '+kh(pi+1)+' / '+kh(n))+' · '+imgQ(L));
+          prog(.06+.9*pi/n, (UE?'Image '+(pi+1)+' / '+n:'រូបភាព '+kh(pi+1)+' / '+kh(n))+' · '+imgQ(L));
           return html2canvas(pg,{scale:sc,backgroundColor:'#ffffff',useCORS:true,logging:false,
               scrollX:-window.scrollX, scrollY:-window.scrollY, windowWidth:Math.max(820,document.documentElement.clientWidth),
               width:W, height:H})
@@ -4095,18 +4099,22 @@ function makeImages(){
             .catch(function(e){ if(k+1<ladder.length) return tryAt(k+1); throw e; });
         };
         return tryAt(0);
-      }).then(function(b){ XP.check(); blobs.push(b); names.push(base+'_p'+(pi+1)+'.jpg'); XP.p(.06+.9*blobs.length/n); });
+      }).then(function(b){ chk(); blobs.push(b); names.push(base+'_p'+(pi+1)+'.jpg'); prog(.06+.9*blobs.length/n); });
     });
     return chain;
   }).then(function(){
     restore();
     var q=imgQ(usedLong);
     var ok=E ? '🖼️ '+blobs.length+' images ready ('+q+')' : '🖼️ រូបភាព '+kh(blobs.length)+' សន្លឹករួចរាល់ ('+q+')';
-    if(usedLong && usedLong<7680) toast(E?'ℹ️ This device allows up to '+q+' — images made at the highest possible quality'
+    if(usedLong && usedLong<7680 && (!silent || mine())) toast(E?'ℹ️ This device allows up to '+q+' — images made at the highest possible quality'
                                           :'ℹ️ ឧបករណ៍នេះអនុញ្ញាតត្រឹម '+q+' — បានបង្កើតរូបភាពគុណភាពខ្ពស់បំផុតដែលអាចធ្វើបាន');
-    if(XP.busy){ XP.ready({blobs:blobs,names:names,msg:ok,kind:'share',text:imgShareText(),label:(UE?blobs.length+' images · ':'រូបភាព '+kh(blobs.length)+' សន្លឹក · ')+q}); return; }
+    var res={blobs:blobs,names:names,msg:xDoneMsg(),kind:'share',text:imgShareText(),auto:true,label:(UE?blobs.length+' images · ':'រូបភាព '+kh(blobs.length)+' សន្លឹក · ')+q};
+    IMGPRE.key=pkey; IMGPRE.res=res;
+    if(mine()){ XP.ready(res); return; }
+    if(silent){ preNote(1); return; }
+    if(XP.busy){ XP.ready(res); return; }
     setTimeout(function(){ shareFiles(blobs,names,ok); }, usedLong<7680?1200:0);
-  }).catch(function(e){ restore(); if(e&&e.xcancel){ toast(UE?'Cancelled':'បានបោះបង់'); return; }
+  }).catch(function(e){ restore(); if(silent && !mine()){ preNote(-1); return; } if(e&&e.xcancel){ toast(UE?'Cancelled':'បានបោះបង់'); return; }
     if(XP.busy){ showErr('Images: '+(e&&e.message||e)); XP.fail(); return; } showErr('Images: '+(e&&e.message||e)); toast(E?'⚠️ Could not create images':'⚠️ បង្កើតរូបភាពមិនបាន'); });
 }
 
@@ -4400,8 +4408,46 @@ function imgShareText(){
   var sc=(o.answered>0 && o.scoreFinal!==null)?fx(o.scoreFinal):'–';
   if(E) return 'Dear Sir/Madam, this is the biosecurity audit report of '+(farm||'the farm')+', total score '+sc+'. Date: '
                +pad2(now.getDate())+' '+MON[now.getMonth()]+' '+now.getFullYear()+'. Thank you!';
-  return 'បាទសូមជម្រាបបង នេះជារបាយការណ៍ ត្រួតពិនិត្យជីវៈសុវត្ថិភាពនៅកសិដ្ឋាន'+(f2?' '+f2:'')+' បានពិន្ទុសរុប '+sc
+  return 'បាទសូមជម្រាបបង នេះជារបាយការណ៍ ត្រួតពិនិត្យជីវៈសុវត្តិភាពនៅកសិដ្ឋាន'+(f2?' '+f2:'')+' បានពិន្ទុសរុប '+sc
         +'។ ថ្ងៃទី'+khDigits(now.getDate())+' ខែ'+MON_KM[now.getMonth()]+' ឆ្នាំ'+khDigits(now.getFullYear())+'។ សូមអរគុណ!';
+}
+
+/* ================= 2026-12-28b: រូបភាព → បើកផ្ទាំង Share ភ្លាម ================= */
+/* Browser អនុញ្ញាតបើក Share តែក្រោយការចុចភ្លាមៗ (~៥ វិនាទី) — ដូច្នេះ App រៀបចំរូបភាពជាមុន ពេលបើកផ្ទាំង «ចែករំលែក & ទាញយក» */
+var IMGPRE={key:null,res:null,running:false,cancel:false};
+function imgKey(){ try{ return JSON.stringify([S.lang,S.info,S.ans,S.cmt]); }catch(e){ return String(Date.now()); } }
+function imgReady(){ return !!(IMGPRE.res && IMGPRE.key===imgKey()); }
+function preNote(f){
+  var el=$('#svShareImg'); if(!el || el.hasAttribute('data-st')) return; var E=(S.lang==='en'), sm=el.querySelector('.xtx small'); if(!sm) return;
+  if(f===1) sm.textContent=E?'✓ Ready — one tap opens Share':'✓ រួចរាល់ — ចុចម្តង បើកផ្ទាំង Share ភ្លាម';
+  else if(f===-1) xsTexts();
+  else sm.textContent=(E?'⏳ Preparing ahead… ':'⏳ កំពុងរៀបចំជាមុន… ')+kh(Math.round(f*100))+'%';
+}
+function xFiles(res){ var fl=[]; res.blobs.forEach(function(b,i){ try{ fl.push(new File([b],res.names[i],{type:b.type})); }catch(e){} }); return fl; }
+function xCopyCaption(t){ try{ if(t && navigator.clipboard) navigator.clipboard.writeText(t).catch(function(){}); }catch(e){} }
+function xShareDone(res){ toast(xDoneMsg()); }
+function xDoneMsg(){ var E=(S.lang==='en'); return (E?'✅ Sent · the message is copied — paste it in Telegram if it is not under the photos'
+                                                       :'✅ ផ្ញើរួច · អត្ថបទបានចម្លងទុក — បើមិនឃើញក្រោមរូបភាព សូម Paste ក្នុង Telegram'); }
+function xAutoShare(el,res,what){   /* សាកបើក Share ដោយមិនចាំបាច់ចុចម្តងទៀត */
+  var E=(S.lang==='en'), fl=xFiles(res), ok=false;
+  try{ ok=!!(fl.length===res.blobs.length && navigator.share && navigator.canShare && navigator.canShare({files:fl})); }catch(e){}
+  if(!ok) return false;
+  var sd={files:fl,title:res.label}; if(res.text) sd.text=res.text;
+  el.setAttribute('data-st','ready'); XP.set(el, E?'Opening Share…':'កំពុងបើកផ្ទាំង Share…', what);
+  try{
+    navigator.share(sd).then(function(){ xShareDone(res); XP.res=null; closeSave(); })
+      .catch(function(e){
+        if(e && e.name==='AbortError'){ XP.set(el, E?'Ready — tap to send':'រួចរាល់ — ចុចដើម្បីផ្ញើ', what); return; }
+        XP.set(el, E?'Ready — tap to send':'រួចរាល់ — ចុចដើម្បីផ្ញើ', what);   /* ផុតពេល → ចុចម្តងទៀត */
+        try{ navigator.vibrate && navigator.vibrate(18); }catch(_){}
+      });
+  }catch(e){ XP.set(el, E?'Ready — tap to send':'រួចរាល់ — ចុចដើម្បីផ្ញើ', what); }
+  return true;
+}
+function xPrerender(){
+  if(!(ENV.mobile && navigator.share && navigator.canShare)) return;
+  if(PDF_BUSY || XP.busy || imgReady() || !$('#sheet').classList.contains('on')) return;
+  makeImages(true);
 }
 
 /* ================= ផ្ទាំងទាញយក: ដំណើរការរលូន (រង្វង់ % → ✓ → ចុចផ្ញើ) ================= */
@@ -4425,6 +4471,7 @@ var XP={el:null,busy:false,cx:false,res:null,capture:false,
     var el=this.el, E=this.T(); this.res=res; this.idle(); if(!el){ XP.deliver(res); return; }
     this.p(1); el.style.setProperty('--pf','0');
     var what=res.label+' · '+this.size(res);
+    if(res.auto && this.needTap() && xAutoShare(el,res,what)) return;
     if(this.needTap() || res.kind==='link'){
       el.setAttribute('data-st','ready');
       this.set(el, (res.kind==='share'||res.kind==='link') ? (E?'Ready — tap to send':'រួចរាល់ — ចុចដើម្បីផ្ញើ') : (E?'Ready — tap to save':'រួចរាល់ — ចុចដើម្បីរក្សាទុក'), what);
@@ -4467,6 +4514,8 @@ function xRun(el, job){
   if(XP.busy) return;
   if(el.getAttribute('data-st')==='ready'){ XP.fire(); return; }
   if(el.getAttribute('data-st')==='done') return;
+  if(IMGPRE.running){ IMGPRE.cancel=true; XP.start(el,S.lang==='en'?'Preparing':'កំពុងរៀបចំ');
+    var t=setInterval(function(){ if(!PDF_BUSY){ clearInterval(t); if(XP.cx) return; job(el); } },120); return; }
   job(el);
 }
 
@@ -4512,7 +4561,17 @@ $('#noClose').onclick=closeNoReview;
 $('#noShare').onclick=shareNoList;
 $('#noCopy').onclick=copyNoList;
 $('#svPdf').onclick=function(){ xRun(this,function(el){ XP.start(el,S.lang==='en'?'Preparing':'កំពុងរៀបចំ'); setTimeout(function(){ makePdf(); }, 260); }); };
-$('#svShareImg').onclick=function(){ xRun(this,function(el){ XP.start(el,S.lang==='en'?'Preparing':'កំពុងរៀបចំ'); setTimeout(function(){ makeImages(); }, 260); }); };
+$('#svShareImg').onclick=function(){
+  var el=this; if(XP.busy) return;
+  xCopyCaption(imgShareText());                                   /* Telegram (Android) មិនទទួលអត្ថបទជាមួយរូបច្រើន → ចម្លងទុក */
+  if(el.getAttribute('data-st')==='ready'){ XP.fire(); return; }
+  if(imgReady()){                                                  /* រូបភាពរៀបចំរួច → បើក Share ភ្លាម (ក្នុងការចុចតែមួយ) */
+    var r=IMGPRE.res; r.text=imgShareText(); closeSave(); shareFiles(r.blobs,r.names,xDoneMsg(),r.text); return;
+  }
+  XP.start(el,S.lang==='en'?'Preparing':'កំពុងរៀបចំ');
+  if(IMGPRE.running) return;                                       /* កំពុងរៀបចំជាមុនស្រាប់ → បន្តបង្ហាញ % នៅទីនេះ */
+  setTimeout(function(){ makeImages(); }, 120);
+};
 function xQuick(el,fn,lbl){ var E=S.lang==='en'; XP.start(el,E?'Preparing':'កំពុងរៀបចំ'); setTimeout(function(){ XP.p(.45,E?'Building':'កំពុងបង្កើត'); }, 60);
   setTimeout(function(){ XP.capture=lbl; try{ fn(); }catch(e){ XP.capture=false; showErr(lbl+': '+(e&&e.message||e)); XP.fail(); return; } if(XP.capture){ XP.capture=false; XP.fail(); } }, 380); }
 $('#svShareXls').onclick=function(){ xRun(this,function(el){ xlsLinkJob(el); }); };
